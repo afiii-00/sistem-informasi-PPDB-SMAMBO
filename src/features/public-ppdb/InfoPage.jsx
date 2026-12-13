@@ -1,10 +1,43 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calendar, FileCheck, CheckCircle, HelpCircle, ArrowRight } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Link } from 'react-router-dom';
+import { publicData } from '../../services/publicData';
+
+function formatShortIdDate(dateStr) {
+  if (!dateStr) return '';
+  return new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(dateStr));
+}
 
 export function InfoPage() {
+  const [info, setInfo] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    publicData
+      .getInfo()
+      .then((data) => {
+        if (active && data) setInfo(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const academicYear = info?.academicYear || '2026/2027';
+  const waveName = info?.waveName || 'Gelombang 1';
+  const quota = info?.quota || 200;
+  const registrationRange =
+    info?.startDate && info?.endDate
+      ? `${formatShortIdDate(info.startDate)} – ${formatShortIdDate(info.endDate)}`
+      : '15 Jan – 30 Mar 2026';
+
   return (
     <div style={{ padding: '48px 0 80px 0' }}>
       <div className="container">
@@ -30,10 +63,10 @@ export function InfoPage() {
               letterSpacing: '-0.02em',
             }}
           >
-            Jadwal & Ketentuan PPDB 2026/2027
+            Jadwal & Ketentuan PPDB {academicYear}
           </h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem', marginTop: '10px' }}>
-            Simak tahapan pendaftaran, berkas persyaratan wajib, dan ketentuan seleksi calon peserta didik baru SMA Muhammadiyah Kota Bogor.
+            Simak tahapan pendaftaran, berkas persyaratan wajib, dan ketentuan seleksi calon peserta didik baru {info?.schoolName || 'SMA Muhammadiyah Kota Bogor'} (Kuota {waveName}: {quota} Siswa).
           </p>
         </div>
 
@@ -48,12 +81,12 @@ export function InfoPage() {
         >
           {/* Schedule */}
           <Card
-            title="Jadwal Pelaksanaan Gelombang 1"
+            title={`Jadwal Pelaksanaan ${waveName}`}
             subtitle="Agenda penting seleksi penerimaan peserta didik baru"
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '16px' }}>
               {[
-                { date: '15 Jan – 30 Mar 2026', title: 'Pendaftaran Akun & Pengisian Formulir', desc: 'Pengisian biodata diri dan upload berkas kelengkapan online.' },
+                { date: registrationRange, title: 'Pendaftaran Akun & Pengisian Formulir', desc: 'Pengisian biodata diri dan upload berkas kelengkapan online.' },
                 { date: '01 Apr – 05 Apr 2026', title: 'Verifikasi Berkas Panitia', desc: 'Pemeriksaan keabsahan dokumen oleh panitia PPDB.' },
                 { date: '10 Apr 2026', title: 'Pengumuman Hasil Seleksi', desc: 'Pengumuman kelulusan di portal dan notifikasi WhatsApp.' },
                 { date: '12 Apr – 20 Apr 2026', title: 'Daftar Ulang Siswa Baru', desc: 'Konfirmasi kehadiran dan administrasi peserta didik yang diterima.' },

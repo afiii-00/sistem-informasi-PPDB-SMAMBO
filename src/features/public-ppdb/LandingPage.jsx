@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -15,8 +15,28 @@ import {
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { SchoolLogo } from '../../components/ui/SchoolLogo';
+import { publicData } from '../../services/publicData';
 
 export function LandingPage() {
+  const [info, setInfo] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    publicData
+      .getInfo()
+      .then((data) => {
+        if (active && data) setInfo(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const academicYear = info?.academicYear || '2026/2027';
+  const waveName = info?.waveName || 'Gelombang 1';
+  const registrationOpen = info ? Boolean(info.registrationOpen) : true;
+
   return (
     <div>
       {/* Hero Section */}
@@ -65,7 +85,9 @@ export function LandingPage() {
               }}
             >
               <Sparkles size={16} color="#60A5FA" />
-              <span>Portal Resmi PPDB TP. 2026/2027</span>
+              <span>
+                Portal Resmi PPDB TP. {academicYear} • {waveName} ({registrationOpen ? 'Dibuka' : 'Ditutup'})
+              </span>
             </div>
 
             <h1

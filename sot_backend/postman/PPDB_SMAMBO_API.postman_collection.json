@@ -1,0 +1,419 @@
+{
+  "info": {
+    "_postman_id": "a7e9b2d1-4f88-4c11-9e2a-ppdb-smambo-2026",
+    "name": "PPDB SMAMBO REST API v1",
+    "description": "Postman Collection lengkap untuk Backend REST API PPDB SMA Muhammadiyah Kota Bogor (Express.js + MySQL + Fonnte WA Gateway).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "string" },
+    { "key": "applicantToken", "value": "", "type": "string" },
+    { "key": "registrationNumber", "value": "REG-2026-0038", "type": "string" },
+    { "key": "messageCode", "value": "MSG-0092", "type": "string" },
+    { "key": "announcementId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Public",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+          }
+        },
+        {
+          "name": "Public PPDB Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/public/info", "host": ["{{baseUrl}}"], "path": ["public", "info"] }
+          }
+        },
+        {
+          "name": "Public Announcements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/public/announcements", "host": ["{{baseUrl}}"], "path": ["public", "announcements"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication",
+      "item": [
+        {
+          "name": "Login Admin (Panitia)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) { pm.collectionVariables.set('adminToken', json.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"admin\",\n  \"identifier\": \"panitia@smambo.sch.id\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login Applicant (Calon Siswa)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) { pm.collectionVariables.set('applicantToken', json.data.token); }",
+                  "if (json?.data?.user?.registrationNumber) { pm.collectionVariables.set('registrationNumber', json.data.user.registrationNumber); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"applicant\",\n  \"identifier\": \"calon.siswa@demo.id\",\n  \"password\": \"siswa123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Register Applicant (Auto WA Fonnte)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) { pm.collectionVariables.set('applicantToken', json.data.token); }",
+                  "if (json?.data?.user?.registrationNumber) { pm.collectionVariables.set('registrationNumber', json.data.user.registrationNumber); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Calon Siswa Baru\",\n  \"email\": \"siswa.baru@demo.id\",\n  \"phone\": \"081234567890\",\n  \"password\": \"siswa123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Get Current User (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{applicantToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Applicant Portal",
+      "item": [
+        {
+          "name": "Get My Application",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{applicantToken}}" }],
+            "url": { "raw": "{{baseUrl}}/applications/me", "host": ["{{baseUrl}}"], "path": ["applications", "me"] }
+          }
+        },
+        {
+          "name": "Get Application by Registration Number",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{applicantToken}}" }],
+            "url": { "raw": "{{baseUrl}}/applications/{{registrationNumber}}", "host": ["{{baseUrl}}"], "path": ["applications", "{{registrationNumber}}"] }
+          }
+        },
+        {
+          "name": "Update Application Draft",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{applicantToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmad Faiz Pratama\",\n  \"nik\": \"3271051501100005\",\n  \"nisn\": \"0101158293\",\n  \"gender\": \"L\",\n  \"pob\": \"Bogor\",\n  \"dob\": \"2010-01-15\",\n  \"address\": \"Jl. Pemuda No. 22, Tanah Sareal, Kota Bogor\",\n  \"schoolOrigin\": \"SMPN 2 Kota Bogor\",\n  \"track\": \"MIPA\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/applications/{{registrationNumber}}", "host": ["{{baseUrl}}"], "path": ["applications", "{{registrationNumber}}"] }
+          }
+        },
+        {
+          "name": "Upload Document (kk | akta | skl | foto)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{applicantToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/applications/{{registrationNumber}}/documents/skl", "host": ["{{baseUrl}}"], "path": ["applications", "{{registrationNumber}}", "documents", "skl"] }
+          }
+        },
+        {
+          "name": "Submit Registration (Auto WA Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{applicantToken}}" }],
+            "url": { "raw": "{{baseUrl}}/applications/{{registrationNumber}}/submit", "host": ["{{baseUrl}}"], "path": ["applications", "{{registrationNumber}}", "submit"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Admin Dashboard & Verification",
+      "item": [
+        {
+          "name": "Admin Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/dashboard", "host": ["{{baseUrl}}"], "path": ["admin", "dashboard"] }
+          }
+        },
+        {
+          "name": "List Applicants",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/applicants?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "applicants"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Applicant Detail",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/applicants/REG-2026-0042", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "REG-2026-0042"] }
+          }
+        },
+        {
+          "name": "Preview / Download Document File",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/applicants/{{registrationNumber}}/documents/skl/file", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "{{registrationNumber}}", "documents", "skl", "file"] }
+          }
+        },
+        {
+          "name": "Verify Single Document",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"valid\",\n  \"reviewNotes\": \"Dokumen jelas dan sesuai\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/applicants/REG-2026-0042/documents/skl", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "REG-2026-0042", "documents", "skl"] }
+          }
+        },
+        {
+          "name": "Approve All Documents (Auto WA Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/applicants/REG-2026-0039/approve-documents", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "REG-2026-0039", "approve-documents"] }
+          }
+        },
+        {
+          "name": "Request Document Revision (Auto WA Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"File scan Kartu Keluarga buram. Harap unggah ulang.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/applicants/REG-2026-0040/request-revision", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "REG-2026-0040", "request-revision"] }
+          }
+        },
+        {
+          "name": "Set Selection Result (Auto WA Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"accepted\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/applicants/REG-2026-0042/result", "host": ["{{baseUrl}}"], "path": ["admin", "applicants", "REG-2026-0042", "result"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Reports, Settings, WA Gateway & Audit",
+      "item": [
+        {
+          "name": "Get Reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/reports?type=all", "host": ["{{baseUrl}}"], "path": ["admin", "reports"], "query": [{ "key": "type", "value": "all" }] }
+          }
+        },
+        {
+          "name": "Export Reports CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/reports/export?type=all", "host": ["{{baseUrl}}"], "path": ["admin", "reports", "export"], "query": [{ "key": "type", "value": "all" }] }
+          }
+        },
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/settings", "host": ["{{baseUrl}}"], "path": ["admin", "settings"] }
+          }
+        },
+        {
+          "name": "Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"academicYear\": \"2026/2027\",\n  \"waveName\": \"Gelombang 1\",\n  \"quota\": 200,\n  \"registrationOpen\": true,\n  \"startDate\": \"2026-01-15\",\n  \"endDate\": \"2026-03-30\",\n  \"schoolName\": \"SMA Muhammadiyah Kota Bogor\",\n  \"schoolAddress\": \"Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat\",\n  \"schoolPhone\": \"(0251) 832-1234\",\n  \"schoolEmail\": \"ppdb@smamuhammadiyahbogor.sch.id\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/settings", "host": ["{{baseUrl}}"], "path": ["admin", "settings"] }
+          }
+        },
+        {
+          "name": "Get WhatsApp Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/whatsapp-logs", "host": ["{{baseUrl}}"], "path": ["admin", "whatsapp-logs"] }
+          }
+        },
+        {
+          "name": "Send Manual WhatsApp Message (Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"081234567890\",\n  \"name\": \"Calon Siswa\",\n  \"message\": \"Halo! Ini adalah pesan uji coba dari Panitia PPDB SMAMBO via Fonnte.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/whatsapp-logs/send", "host": ["{{baseUrl}}"], "path": ["admin", "whatsapp-logs", "send"] }
+          }
+        },
+        {
+          "name": "Retry WhatsApp Message (Fonnte)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/whatsapp-logs/{{messageCode}}/retry", "host": ["{{baseUrl}}"], "path": ["admin", "whatsapp-logs", "{{messageCode}}", "retry"] }
+          }
+        },
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/audit-logs", "host": ["{{baseUrl}}"], "path": ["admin", "audit-logs"] }
+          }
+        },
+        {
+          "name": "List Announcements (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/announcements", "host": ["{{baseUrl}}"], "path": ["admin", "announcements"] }
+          }
+        },
+        {
+          "name": "Create Announcement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Jadwal Daftar Ulang Gelombang 1\",\n  \"body\": \"Calon siswa yang dinyatakan diterima harap melakukan daftar ulang sesuai jadwal.\",\n  \"isPinned\": true,\n  \"isPublished\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/announcements", "host": ["{{baseUrl}}"], "path": ["admin", "announcements"] }
+          }
+        },
+        {
+          "name": "Update Announcement",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isPinned\": false,\n  \"isPublished\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/announcements/{{announcementId}}", "host": ["{{baseUrl}}"], "path": ["admin", "announcements", "{{announcementId}}"] }
+          }
+        },
+        {
+          "name": "Delete Announcement",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/announcements/{{announcementId}}", "host": ["{{baseUrl}}"], "path": ["admin", "announcements", "{{announcementId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}

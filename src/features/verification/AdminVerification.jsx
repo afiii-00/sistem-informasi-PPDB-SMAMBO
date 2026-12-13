@@ -5,7 +5,7 @@ import { StatusBadge } from '../../components/ui/StatusBadge';
 import { Modal } from '../../components/ui/Modal';
 import { Textarea } from '../../components/ui/FormField';
 import { Alert } from '../../components/ui/Alert';
-import { FileCheck2, AlertTriangle, Eye, CheckCircle } from 'lucide-react';
+import { AlertTriangle, Eye, CheckCircle, Download } from 'lucide-react';
 import { adminData } from '../../services/adminData';
 
 export function AdminVerification() {
@@ -16,24 +16,94 @@ export function AdminVerification() {
   const [actionNotice, setActionNotice] = useState('');
   const [dataError, setDataError] = useState('');
 
+  const [previewState, setPreviewState] = useState({
+    open: false,
+    title: '',
+    fileName: '',
+    url: '',
+    mimeType: '',
+    regNo: '',
+    docId: '',
+    loading: false,
+  });
+
   const loadData = async () => {
     const all = await adminData.getApplicants();
-    // Show applicants that are submitted, under_review, or needs_revision
     setApplicants(all.filter((a) => ['submitted', 'under_review', 'needs_revision'].includes(a.status)));
   };
 
   useEffect(() => {
     let active = true;
-    loadData().catch((error) => { if (active) setDataError(error.message || 'Data verifikasi gagal dimuat.'); });
-    return () => { active = false; };
+    loadData().catch((error) => {
+      if (active) setDataError(error.message || 'Data verifikasi gagal dimuat.');
+    });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const closePreview = () => {
+    if (previewState.url) {
+      URL.revokeObjectURL(previewState.url);
+    }
+    setPreviewState({
+      open: false,
+      title: '',
+      fileName: '',
+      url: '',
+      mimeType: '',
+      regNo: '',
+      docId: '',
+      loading: false,
+    });
+  };
+
+  const handlePreviewDocument = async (app, doc) => {
+    setDataError('');
+    setPreviewState({
+      open: true,
+      title: `${doc.name} — ${app.name}`,
+      fileName: doc.fileName || doc.name,
+      url: '',
+      mimeType: '',
+      regNo: app.id,
+      docId: doc.id,
+      loading: true,
+    });
+
+    try {
+      const blob = await adminData.getDocumentFileBlob(app.id, doc.id);
+      const objectUrl = URL.createObjectURL(blob);
+      setPreviewState((prev) => ({
+        ...prev,
+        url: objectUrl,
+        mimeType: blob.type || '',
+        loading: false,
+      }));
+    } catch (error) {
+      closePreview();
+      setDataError(error.message || 'Gagal memuat preview berkas.');
+    }
+  };
+
+  const handleDownloadPreview = () => {
+    if (!previewState.url) return;
+    const link = document.createElement('a');
+    link.href = previewState.url;
+    link.download = previewState.fileName || 'dokumen';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const handleApprove = async (app) => {
     try {
       setDataError('');
       await adminData.approveAllDocuments(app.id);
       await loadData();
-      setActionNotice(`Berkas ${app.name} (${app.id}) berhasil diverifikasi lengkap! Status berubah menjadi Dalam Verifikasi.`);
+      setActionNotice(
+        `Berkas ${app.name} (${app.id}) berhasil diverifikasi lengkap! Status berubah menjadi Dalam Verifikasi.`,
+      );
       setTimeout(() => setActionNotice(''), 4000);
     } catch (error) {
       setDataError(error.message || 'Verifikasi gagal disimpan.');
@@ -47,8 +117,8 @@ export function AdminVerification() {
   };
 
   const handleConfirmRevision = async () => {
-    if (!revisionNotes) {
-      alert('Harap tuliskan catatan dokumen yang perlu diperbaiki.');
+    if (!revisionNotes || revisionNotes.trim().length < 5) {
+      alert('Harap tuliskan catatan dokumen yang perlu diperbaiki (minimal 5 karakter).');
       return;
     }
     try {
@@ -74,7 +144,11 @@ export function AdminVerification() {
         </p>
       </div>
 
-      {dataError && <Alert variant="danger" style={{ marginBottom: '20px' }}>{dataError}</Alert>}
+      {dataError && (
+        <Alert variant="danger" style={{ marginBottom: '20px' }}>
+          {dataError}
+        </Alert>
+      )}
 
       {actionNotice && (
         <Alert variant="success" style={{ marginBottom: '20px' }}>
@@ -92,10 +166,28 @@ export function AdminVerification() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {applicants.map((app) => (
             <Card key={app.id}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '16px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  flexWrap: 'wrap',
+                  gap: '16px',
+                  marginBottom: '16px',
+                }}
+              >
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontSize: '0.85rem', fontWeight: '800', color: 'var(--color-brand-700)', backgroundColor: 'var(--color-brand-50)', padding: '2px 8px', borderRadius: 'var(--radius-sm)' }}>
+                    <span
+                      style={{
+                        fontSize: '0.85rem',
+                        fontWeight: '800',
+                        color: 'var(--color-brand-700)',
+                        backgroundColor: 'var(--color-brand-50)',
+                        padding: '2px 8px',
+                        borderRadius: 'var(--radius-sm)',
+                      }}
+                    >
                       {app.id}
                     </span>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--color-brand-950)', margin: 0 }}>
@@ -118,19 +210,14 @@ export function AdminVerification() {
                   >
                     Minta Revisi Berkas
                   </Button>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    icon={CheckCircle}
-                    onClick={() => handleApprove(app)}
-                  >
+                  <Button variant="primary" size="sm" icon={CheckCircle} onClick={() => handleApprove(app)}>
                     Verifikasi Lengkap
                   </Button>
                 </div>
               </div>
 
               {/* Document items grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
                 {app.documents?.map((d) => (
                   <div
                     key={d.id}
@@ -139,14 +226,28 @@ export function AdminVerification() {
                       borderRadius: 'var(--radius-md)',
                       border: '1px solid var(--color-border)',
                       backgroundColor: 'var(--color-surface-hover)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '10px',
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                      <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                      <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: '0.875rem', fontWeight: '700', color: 'var(--color-text)' }}>
                           {d.name}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '2px' }}>
+                        <div
+                          style={{
+                            fontSize: '0.75rem',
+                            color: 'var(--color-text-muted)',
+                            marginTop: '2px',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                          title={d.fileName || ''}
+                        >
                           {d.fileName ? d.fileName : 'Belum diunggah'}
                         </div>
                       </div>
@@ -156,6 +257,7 @@ export function AdminVerification() {
                           fontWeight: '700',
                           padding: '2px 6px',
                           borderRadius: 'var(--radius-xs)',
+                          flexShrink: 0,
                           backgroundColor: d.fileName ? 'var(--color-success-bg)' : '#FEE2E2',
                           color: d.fileName ? 'var(--color-success)' : '#DC2626',
                         }}
@@ -163,6 +265,18 @@ export function AdminVerification() {
                         {d.fileName ? 'Ada File' : 'Kosong'}
                       </span>
                     </div>
+
+                    {d.fileName && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        icon={Eye}
+                        onClick={() => handlePreviewDocument(app, d)}
+                        style={{ width: '100%' }}
+                      >
+                        Lihat Berkas
+                      </Button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -189,6 +303,41 @@ export function AdminVerification() {
           value={revisionNotes}
           onChange={(e) => setRevisionNotes(e.target.value)}
         />
+      </Modal>
+
+      {/* Document Preview Modal */}
+      <Modal
+        isOpen={previewState.open}
+        onClose={closePreview}
+        title={previewState.title}
+        confirmText="Unduh Berkas"
+        confirmVariant="primary"
+        onConfirm={handleDownloadPreview}
+      >
+        {previewState.loading ? (
+          <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--color-text-muted)' }}>
+            Memuat pratinjau berkas...
+          </div>
+        ) : previewState.mimeType.startsWith('image/') ? (
+          <div style={{ textAlign: 'center' }}>
+            <img
+              src={previewState.url}
+              alt={previewState.fileName}
+              style={{ maxWidth: '100%', maxHeight: '60vh', borderRadius: 'var(--radius-md)' }}
+            />
+          </div>
+        ) : previewState.mimeType === 'application/pdf' ? (
+          <iframe
+            src={previewState.url}
+            title={previewState.fileName}
+            style={{ width: '100%', height: '60vh', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}
+          />
+        ) : (
+          <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--color-text-muted)' }}>
+            <Download size={28} style={{ marginBottom: '8px' }} />
+            <div>Pratinjau tidak tersedia untuk format ini. Klik &ldquo;Unduh Berkas&rdquo; untuk membuka file.</div>
+          </div>
+        )}
       </Modal>
     </div>
   );

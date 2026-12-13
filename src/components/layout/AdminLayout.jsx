@@ -7,6 +7,7 @@ import {
   GraduationCap, 
   FileSpreadsheet, 
   MessageSquare, 
+  Megaphone,
   Settings, 
   LogOut, 
   Menu, 
@@ -25,7 +26,7 @@ export function AdminLayout() {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   const navItems = [
@@ -35,6 +36,7 @@ export function AdminLayout() {
     { label: 'Penetapan Hasil', path: '/admin/results', icon: GraduationCap },
     { label: 'Laporan & Ekspor', path: '/admin/reports', icon: FileSpreadsheet },
     { label: 'WhatsApp Gateway', path: '/admin/whatsapp', icon: MessageSquare },
+    { label: 'Pengumuman', path: '/admin/announcements', icon: Megaphone },
     { label: 'Pengaturan PPDB', path: '/admin/settings', icon: Settings },
   ];
 

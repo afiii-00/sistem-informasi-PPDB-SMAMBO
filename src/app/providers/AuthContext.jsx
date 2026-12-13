@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { mockDb } from '../../mocks/mockDb';
 import { env } from '../../lib/env';
-import { requireSupabase, supabaseClient } from '../../lib/supabase';
+import { apiRequest, getApiToken, setApiToken } from '../../lib/apiClient';
 
 const AuthContext = createContext(null);
 const STORAGE_KEY = 'ppdb_auth_session';
@@ -21,38 +21,6 @@ function readMockSession() {
   }
 }
 
-async function loadSupabaseUser(authUser) {
-  if (!authUser) return null;
-  const client = requireSupabase();
-  const { data: profile, error: profileError } = await client
-    .from('profiles')
-    .select('role, full_name, phone')
-    .eq('id', authUser.id)
-    .single();
-  if (profileError) throw profileError;
-
-  let application = null;
-  if (profile.role === 'applicant') {
-    const { data, error } = await client
-      .from('applications')
-      .select('registration_number, status, name, phone')
-      .eq('user_id', authUser.id)
-      .single();
-    if (error) throw error;
-    application = data;
-  }
-
-  return {
-    id: authUser.id,
-    name: application?.name || profile.full_name || authUser.user_metadata?.full_name || authUser.email || 'Pengguna',
-    email: authUser.email || '',
-    phone: application?.phone || profile.phone || authUser.user_metadata?.phone || '',
-    role: profile.role,
-    registrationNumber: application?.registration_number,
-    status: application?.status,
-  };
-}
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => (env.USE_MOCK ? readMockSession() : null));
   const [isLoading, setIsLoading] = useState(!env.USE_MOCK);
@@ -63,46 +31,33 @@ export function AuthProvider({ children }) {
       setIsLoading(false);
       return undefined;
     }
-    if (!supabaseClient) {
-      setAuthError('Mode Supabase aktif, tetapi URL proyek atau anon key belum diatur.');
+
+    let active = true;
+    const token = getApiToken();
+    if (!token) {
       setIsLoading(false);
       return undefined;
     }
 
-    let active = true;
-    const syncUser = async (authUser) => {
-      try {
-        const nextUser = await loadSupabaseUser(authUser);
+    apiRequest('/auth/me')
+      .then((res) => {
         if (active) {
-          setUser(nextUser);
+          setUser(res.data);
           setAuthError('');
         }
-      } catch {
+      })
+      .catch(() => {
         if (active) {
+          setApiToken('');
           setUser(null);
-          setAuthError('Sesi ditemukan, tetapi profil Supabase belum siap. Coba masuk kembali.');
         }
-      } finally {
+      })
+      .finally(() => {
         if (active) setIsLoading(false);
-      }
-    };
-
-    const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((_event, session) => {
-      setTimeout(() => syncUser(session?.user || null), 0);
-    });
-    supabaseClient.auth.getSession().then(({ data, error }) => {
-      if (error) throw error;
-      return syncUser(data.session?.user || null);
-    }).catch(() => {
-      if (active) {
-        setAuthError('Tidak dapat memeriksa sesi Supabase. Coba muat ulang halaman.');
-        setIsLoading(false);
-      }
-    });
+      });
 
     return () => {
       active = false;
-      subscription.unsubscribe();
     };
   }, []);
 
@@ -111,19 +66,13 @@ export function AuthProvider({ children }) {
     setAuthError('');
     try {
       if (!env.USE_MOCK) {
-        const client = requireSupabase();
-        const { data, error } = await client.auth.signInWithPassword({
-          email: identifier.trim(),
-          password,
+        const res = await apiRequest('/auth/login', {
+          method: 'POST',
+          body: { role, identifier: identifier.trim(), password },
         });
-        if (error) throw error;
-        const signedInUser = await loadSupabaseUser(data.user);
-        if (signedInUser.role !== role) {
-          await client.auth.signOut();
-          throw new Error('Akun ini tidak memiliki akses untuk portal yang dipilih.');
-        }
-        setUser(signedInUser);
-        return signedInUser;
+        setApiToken(res.data.token);
+        setUser(res.data.user);
+        return res.data.user;
       }
 
       if (role === 'admin') {
@@ -173,17 +122,13 @@ export function AuthProvider({ children }) {
     setAuthError('');
     try {
       if (!env.USE_MOCK) {
-        const client = requireSupabase();
-        const { data, error } = await client.auth.signUp({
-          email,
-          password,
-          options: { data: { full_name: name, phone } },
+        const res = await apiRequest('/auth/register', {
+          method: 'POST',
+          body: { name, email, phone, password },
         });
-        if (error) throw error;
-        if (!data.session) return { requiresEmailConfirmation: true };
-        const appUser = await loadSupabaseUser(data.user);
-        setUser(appUser);
-        return appUser;
+        setApiToken(res.data.token);
+        setUser(res.data.user);
+        return res.data.user;
       }
 
       const newApplicant = mockDb.createApplicant({ name, email, phone });
@@ -205,7 +150,7 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    if (!env.USE_MOCK && supabaseClient) await supabaseClient.auth.signOut();
+    setApiToken('');
     localStorage.removeItem(STORAGE_KEY);
     setUser(null);
   };
@@ -221,10 +166,9 @@ export function AuthProvider({ children }) {
       }
       return;
     }
-    if (!env.USE_MOCK && supabaseClient) {
-      const { data, error } = await supabaseClient.auth.getUser();
-      if (error) throw error;
-      setUser(await loadSupabaseUser(data.user));
+    if (!env.USE_MOCK) {
+      const res = await apiRequest('/auth/me');
+      setUser(res.data);
     }
   };
 

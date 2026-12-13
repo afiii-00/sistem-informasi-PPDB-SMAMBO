@@ -8,6 +8,7 @@ import { Alert } from '../../components/ui/Alert';
 import { useAuth } from '../../app/providers/AuthContext';
 import { isValidEmail, isValidIndonesianPhone } from '../../lib/validators';
 import { SchoolLogo } from '../../components/ui/SchoolLogo';
+import { CaptchaChallenge } from '../../components/ui/CaptchaChallenge';
 
 export function RegisterPage() {
   const [fullName, setFullName] = useState('');
@@ -15,6 +16,7 @@ export function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -48,6 +50,11 @@ export function RegisterPage() {
 
     if (password !== confirmPassword) {
       setError('Konfirmasi kata sandi tidak cocok.');
+      return;
+    }
+
+    if (!captchaToken) {
+      setError('Harap selesaikan verifikasi anti-spam (CAPTCHA) terlebih dahulu.');
       return;
     }
 
@@ -152,6 +159,14 @@ export function RegisterPage() {
               </FormField>
             </div>
 
+            <CaptchaChallenge
+              onVerify={(tok) => {
+                setCaptchaToken(tok);
+                setError('');
+              }}
+              onExpire={() => setCaptchaToken('')}
+            />
+
             <Button
               type="submit"
               variant="primary"
@@ -163,6 +178,10 @@ export function RegisterPage() {
             >
               Daftar & Mulai Isi Formulir
             </Button>
+
+            <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textAlign: 'center', marginTop: '10px', marginBottom: 0, lineHeight: 1.4 }}>
+              Dengan mendaftar, Anda menyetujui pengumpulan dan pemrosesan data akun untuk keperluan seleksi PPDB SMAMBO sesuai ketentuan privasi.
+            </p>
           </form>
 
           <div

@@ -7,8 +7,8 @@ Aplikasi web modern untuk Penerimaan Peserta Didik Baru (PPDB) SMA Muhammadiyah 
 ## 🌟 Fitur Utama
 
 ### 1. Portal Calon Siswa
-- **Registrasi & Login Akun:** Pendaftaran dengan email dan nomor WhatsApp aktif, pembuatan nomor pendaftaran unik otomatis (`REG-2026-xxxx`).
-- **Formulir Multi-Langkah:** Pengisian bertahap (Data Pribadi, Data Orang Tua/Wali, Asal Sekolah & Peminatan MIPA/IPS, serta Review & Konfirmasi) lengkap dengan fitur *Simpan Draf*.
+- **Registrasi & Login Akun:** Pendaftaran dengan email dan nomor WhatsApp aktif, pembuatan nomor pendaftaran unik otomatis (`REG-2026-xxxx`), serta proteksi anti-spam (Cloudflare Turnstile / reCAPTCHA ready).
+- **Formulir Multi-Langkah & Persetujuan Data Pribadi:** Pengisian bertahap (Data Pribadi, Orang Tua/Wali, Asal Sekolah & Peminatan MIPA/IPS, serta Review & Konfirmasi) lengkap dengan fitur *Simpan Draf* dan *Pernyataan Kebenaran Data & Persetujuan Pemrosesan Data Pribadi (UU PDP)*.
 - **Unggah & Kelola Berkas:** Upload Kartu Keluarga (KK), Akta Kelahiran, Ijazah/SKL, dan Pas Foto dengan status kelengkapan terkontrol.
 - **Pelacakan Status & Timeline:** Pemantauan status pendaftaran (*Draft*, *Terkirim*, *Menunggu Verifikasi*, *Perlu Perbaikan*, *Diterima*, *Ditolak*).
 - **Banner Revisi Berkas:** Menampilkan catatan perbaikan resmi dari panitia secara jelas saat dokumen perlu diperbaiki.

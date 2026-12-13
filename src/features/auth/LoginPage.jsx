@@ -43,10 +43,7 @@ export function LoginPage() {
   const handleDemoFill = (selectedRole) => {
     setRole(selectedRole);
     setError('');
-    if (!useMock) {
-      setEmail('');
-      setPassword('');
-    } else if (selectedRole === 'admin') {
+    if (selectedRole === 'admin') {
       setEmail('panitia@smambo.sch.id');
       setPassword('admin123');
     } else {

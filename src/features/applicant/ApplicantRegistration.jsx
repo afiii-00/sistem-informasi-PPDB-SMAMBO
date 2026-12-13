@@ -18,6 +18,7 @@ export function ApplicantRegistration() {
   const [currentStep, setCurrentStep] = useState(1);
   const [savedNotice, setSavedNotice] = useState('');
   const [formError, setFormError] = useState('');
+  const [isAgreed, setIsAgreed] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     nik: '',
@@ -90,6 +91,10 @@ export function ApplicantRegistration() {
     }
     if (!isValidNIK(formData.nik) || !isValidNISN(formData.nisn)) {
       setFormError('NIK harus 16 digit dan NISN harus 10 digit.');
+      return;
+    }
+    if (!isAgreed) {
+      setFormError('Harap setujui pernyataan kebenaran data dan pemrosesan data pribadi sebelum mengajukan formulir.');
       return;
     }
 
@@ -321,6 +326,51 @@ export function ApplicantRegistration() {
             <Alert variant="info" style={{ marginBottom: '16px' }}>
               Setelah menekan tombol <strong>Ajukan Formulir Pendaftaran</strong>, status pendaftaran akan berubah menjadi <strong>Terkirim</strong> dan panitia akan menjadwalkan pemeriksaan kelengkapan berkas Anda.
             </Alert>
+
+            <div
+              style={{
+                marginTop: '20px',
+                padding: '16px 18px',
+                backgroundColor: isAgreed ? '#f0fdf4' : 'var(--color-surface-hover)',
+                borderRadius: 'var(--radius-md)',
+                border: isAgreed ? '1px solid #86efac' : '1px solid var(--color-border)',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <input
+                  type="checkbox"
+                  id="dataConsentCheck"
+                  checked={isAgreed}
+                  onChange={(e) => {
+                    setIsAgreed(e.target.checked);
+                    if (e.target.checked) setFormError('');
+                  }}
+                  style={{
+                    marginTop: '3px',
+                    width: '18px',
+                    height: '18px',
+                    cursor: 'pointer',
+                    accentColor: 'var(--color-brand-600)',
+                  }}
+                />
+                <label
+                  htmlFor="dataConsentCheck"
+                  style={{
+                    fontSize: '0.875rem',
+                    lineHeight: '1.5',
+                    color: 'var(--color-text)',
+                    cursor: 'pointer',
+                    userSelect: 'none',
+                  }}
+                >
+                  <strong style={{ color: 'var(--color-brand-950)', display: 'block', marginBottom: '4px' }}>
+                    Pernyataan Kebenaran Data & Persetujuan Pemrosesan Data Pribadi (UU PDP)
+                  </strong>
+                  Saya menyatakan bahwa seluruh data calon siswa dan orang tua/wali yang diisikan adalah benar, sah, dan dapat dipertanggungjawabkan. Saya memberikan persetujuan kepada Panitia PPDB SMA Muhammadiyah Kota Bogor untuk menyimpan dan memproses data pribadi tersebut semata-mata untuk keperluan seleksi dan administrasi penerimaan siswa baru Tahun Ajaran 2026/2027.
+                </label>
+              </div>
+            </div>
           </div>
         )}
 
@@ -365,7 +415,11 @@ export function ApplicantRegistration() {
                 variant="primary"
                 icon={CheckCircle2}
                 onClick={handleSubmitFinal}
-                style={{ backgroundColor: 'var(--color-brand-600)' }}
+                disabled={!isAgreed}
+                style={{
+                  backgroundColor: isAgreed ? 'var(--color-brand-600)' : 'var(--color-brand-300, #93c5fd)',
+                  cursor: isAgreed ? 'pointer' : 'not-allowed',
+                }}
               >
                 Ajukan Formulir Pendaftaran
               </Button>

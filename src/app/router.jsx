@@ -6,6 +6,7 @@ import { PublicLayout } from '../components/layout/PublicLayout';
 import { ApplicantLayout } from '../components/layout/ApplicantLayout';
 import { AdminLayout } from '../components/layout/AdminLayout';
 import { ProtectedRoute } from '../components/layout/ProtectedRoute';
+import { GuestRoute } from '../components/layout/GuestRoute';
 import { NotFound } from '../components/layout/NotFound';
 
 // Public Pages
@@ -28,6 +29,7 @@ import { AdminVerification } from '../features/verification/AdminVerification';
 import { AdminResults } from '../features/results/AdminResults';
 import { AdminReports } from '../features/reports/AdminReports';
 import { AdminWhatsApp } from '../features/whatsapp/AdminWhatsApp';
+import { AdminAnnouncements } from '../features/announcements/AdminAnnouncements';
 import { AdminSettings } from '../features/settings/AdminSettings';
 
 export const router = createBrowserRouter([
@@ -38,8 +40,22 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'informasi', element: <InfoPage /> },
-      { path: 'login', element: <LoginPage /> },
-      { path: 'register', element: <RegisterPage /> },
+      {
+        path: 'login',
+        element: (
+          <GuestRoute>
+            <LoginPage />
+          </GuestRoute>
+        ),
+      },
+      {
+        path: 'register',
+        element: (
+          <GuestRoute>
+            <RegisterPage />
+          </GuestRoute>
+        ),
+      },
     ],
   },
 
@@ -77,6 +93,7 @@ export const router = createBrowserRouter([
       { path: 'results', element: <AdminResults /> },
       { path: 'reports', element: <AdminReports /> },
       { path: 'whatsapp', element: <AdminWhatsApp /> },
+      { path: 'announcements', element: <AdminAnnouncements /> },
       { path: 'settings', element: <AdminSettings /> },
     ],
   },

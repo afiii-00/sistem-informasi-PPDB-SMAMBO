@@ -3,7 +3,7 @@ import { Card } from '../../components/ui/Card';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { Alert } from '../../components/ui/Alert';
 import { Button } from '../../components/ui/Button';
-import { CheckCircle2, Clock, Send, FileEdit, ArrowRight, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, Clock, ArrowRight, Printer } from 'lucide-react';
 import { useAuth } from '../../app/providers/AuthContext';
 import { applicantData } from '../../services/applicantData';
 import { Link } from 'react-router-dom';
@@ -34,6 +34,113 @@ export function ApplicantStatus() {
   const isRevision = status === 'needs_revision';
   const isAccepted = status === 'accepted';
   const isRejected = status === 'rejected';
+
+  const escapeHtml = (value) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const handlePrintProof = () => {
+    const statusLabels = {
+      draft: 'Draf Formulir',
+      submitted: 'Menunggu Verifikasi Panitia',
+      under_review: 'Berkas Valid (Dalam Seleksi)',
+      needs_revision: 'Perlu Perbaikan Berkas',
+      accepted: 'DITERIMA',
+      rejected: 'TIDAK DITERIMA',
+    };
+    const docStatusLabels = {
+      missing: 'Belum Diunggah',
+      pending: 'Menunggu Verifikasi',
+      valid: 'Valid',
+      invalid: 'Perlu Perbaikan',
+    };
+
+    const docRowsHtml = (applicant?.documents || [])
+      .map(
+        (doc) => `
+          <tr>
+            <td>${escapeHtml(doc.name)}</td>
+            <td>${escapeHtml(doc.fileName || '-')}</td>
+            <td>${escapeHtml(docStatusLabels[doc.status] || doc.status)}</td>
+          </tr>
+        `,
+      )
+      .join('');
+
+    const printedAt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
+    const proofTitle = isAccepted ? 'BUKTI KELULUSAN SELEKSI PPDB' : 'BUKTI PENDAFTARAN PESERTA DIDIK BARU';
+
+    const printWindow = window.open('', '_blank', 'width=860,height=720');
+    if (!printWindow) {
+      alert('Izinkan pop-up browser untuk mencetak bukti pendaftaran.');
+      return;
+    }
+
+    printWindow.document.write(`
+      <!doctype html>
+      <html lang="id">
+        <head>
+          <meta charset="utf-8" />
+          <title>${escapeHtml(proofTitle)} - ${escapeHtml(regNo)}</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #0f172a; margin: 32px; line-height: 1.5; }
+            .header { border-bottom: 3px double #0b1f46; padding-bottom: 14px; margin-bottom: 20px; text-align: center; }
+            .header h1 { margin: 0; font-size: 18px; color: #0b1f46; }
+            .header p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+            .doc-title { text-align: center; font-size: 15px; font-weight: 700; margin: 18px 0; text-decoration: underline; }
+            .reg-box { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 13px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+            th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+            th { background: #f8fafc; width: 32%; }
+            .footer { margin-top: 28px; display: flex; justify-content: space-between; font-size: 12px; color: #475569; }
+            .sign { text-align: center; width: 220px; }
+            .sign-space { height: 64px; }
+            @media print { body { margin: 16px; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>SMA MUHAMMADIYAH KOTA BOGOR (SMAMBO)</h1>
+            <p>Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor · Telp: (0251) 832-1234 · Tahun Pelajaran 2026/2027</p>
+          </div>
+          <div class="doc-title">${escapeHtml(proofTitle)}</div>
+          <div class="reg-box">
+            <div><strong>No. Registrasi:</strong> ${escapeHtml(regNo)}</div>
+            <div><strong>Status:</strong> ${escapeHtml(statusLabels[status] || status)}</div>
+          </div>
+          <table>
+            <tr><th>Nama Lengkap</th><td>${escapeHtml(applicant?.name || user?.name || '-')}</td></tr>
+            <tr><th>NIK / NISN</th><td>${escapeHtml(applicant?.nik || '-')} / ${escapeHtml(applicant?.nisn || '-')}</td></tr>
+            <tr><th>Tempat, Tanggal Lahir</th><td>${escapeHtml(applicant?.pob || '-')}, ${escapeHtml(applicant?.dob || '-')}</td></tr>
+            <tr><th>Asal Sekolah</th><td>${escapeHtml(applicant?.schoolOrigin || '-')}</td></tr>
+            <tr><th>Peminatan</th><td>${escapeHtml(applicant?.track || '-')}</td></tr>
+            <tr><th>No. HP / WhatsApp</th><td>${escapeHtml(applicant?.phone || user?.phone || '-')}</td></tr>
+            <tr><th>Alamat</th><td>${escapeHtml(applicant?.address || '-')}</td></tr>
+          </table>
+          <table>
+            <thead>
+              <tr><th>Dokumen Persyaratan</th><th>Nama File</th><th>Status</th></tr>
+            </thead>
+            <tbody>${docRowsHtml}</tbody>
+          </table>
+          <div class="footer">
+            <div>Dicetak pada: ${escapeHtml(printedAt)}</div>
+            <div class="sign">
+              <div>Panitia PPDB SMAMBO</div>
+              <div class="sign-space"></div>
+              <div><strong>Sekretariat PPDB</strong></div>
+            </div>
+          </div>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+  };
 
   const timeline = [
     {
@@ -97,6 +204,14 @@ export function ApplicantStatus() {
               <span style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>Tahapan Saat Ini:</span>
               <StatusBadge status={status} />
             </div>
+
+            {!isDraft && (
+              <div style={{ paddingTop: '8px' }}>
+                <Button variant="outline" size="sm" icon={Printer} onClick={handlePrintProof} style={{ width: '100%' }}>
+                  {isAccepted ? 'Cetak Bukti Kelulusan' : 'Cetak Bukti Pendaftaran'}
+                </Button>
+              </div>
+            )}
           </div>
 
           <div style={{ marginTop: '24px' }}>
