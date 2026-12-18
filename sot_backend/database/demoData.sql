@@ -180,14 +180,14 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
 -- Catatan Demo Auth:
 --   Admin  : panitia@smambo.sch.id / admin123
 --   Siswa  : calon.siswa@demo.id   / siswa123 (dan akun pendaftar lainnya)
---   Hash bcrypt placeholder di bawah merepresentasikan password demo yang akan diverifikasi di service auth.
+--   Hash di bawah adalah hash bcrypt asli (cost 10) dari password demo di atas.
 INSERT INTO `users` (`id`, `email`, `password_hash`, `full_name`, `phone`, `user_role`, `is_active`, `created_at`) VALUES
-(1, 'panitia@smambo.sch.id', '$2b$10$DemoHashAdmin123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Panitia PPDB SMAMBO', '081100000001', 'admin', 1, '2026-10-20 08:00:00'),
-(2, 'nabila.nurul@gmail.com', '$2b$10$DemoHashSiswa123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Nabila Nurul Aini', '081299887766', 'applicant', 1, '2026-10-23 11:20:00'),
-(3, 'rizky.ramadhan@gmail.com', '$2b$10$DemoHashSiswa123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Muhammad Rizky Ramadhan', '085711223344', 'applicant', 1, '2026-10-23 10:10:00'),
-(4, 'zahra.kirana@gmail.com', '$2b$10$DemoHashSiswa123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Zahra Putri Kirana', '081344556677', 'applicant', 1, '2026-10-22 13:40:00'),
-(5, 'dimas.wicaksono@gmail.com', '$2b$10$DemoHashSiswa123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Dimas Bagus Wicaksono', '087812345678', 'applicant', 1, '2026-10-22 16:30:00'),
-(6, 'calon.siswa@demo.id', '$2b$10$DemoHashSiswa123SmamboPpdb2026xxxxxxxxxxxxxxxxxxxxxxxx', 'Ahmad Faiz Pratama', '081234567890', 'applicant', 1, '2026-10-21 09:15:00')
+(1, 'panitia@smambo.sch.id', '$2a$10$hBsAYrFaxkIjOH8BZGDaJelpdSyBt4yTdcJLkncKhzd2qMxrh2hMu', 'Panitia PPDB SMAMBO', '081100000001', 'admin', 1, '2026-10-20 08:00:00'),
+(2, 'nabila.nurul@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Nabila Nurul Aini', '081299887766', 'applicant', 1, '2026-10-23 11:20:00'),
+(3, 'rizky.ramadhan@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Muhammad Rizky Ramadhan', '085711223344', 'applicant', 1, '2026-10-23 10:10:00'),
+(4, 'zahra.kirana@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Zahra Putri Kirana', '081344556677', 'applicant', 1, '2026-10-22 13:40:00'),
+(5, 'dimas.wicaksono@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Dimas Bagus Wicaksono', '087812345678', 'applicant', 1, '2026-10-22 16:30:00'),
+(6, 'calon.siswa@demo.id', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Ahmad Faiz Pratama', '081234567890', 'applicant', 1, '2026-10-21 09:15:00')
 ON DUPLICATE KEY UPDATE `full_name` = VALUES(`full_name`);
 
 -- 2. Seed PPDB Settings
