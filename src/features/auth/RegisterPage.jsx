@@ -43,8 +43,8 @@ export function RegisterPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError('Kata sandi minimal 6 karakter demi keamanan akun.');
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      setError('Kata sandi minimal 8 karakter dan harus mengandung huruf dan angka.');
       return;
     }
 

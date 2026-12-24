@@ -11,6 +11,8 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   charset: 'utf8mb4',
+  // Return DATE columns as 'YYYY-MM-DD' strings (avoids timezone shifts and "Sat Jan 01" formatting bugs).
+  dateStrings: ['DATE'],
 });
 
 export async function testConnection() {

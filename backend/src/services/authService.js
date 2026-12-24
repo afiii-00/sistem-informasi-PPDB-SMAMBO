@@ -11,16 +11,32 @@ import { settingsRepository } from '../repositories/settingsRepository.js';
 import { whatsappLogRepository } from '../repositories/whatsappLogRepository.js';
 import { auditLogRepository } from '../repositories/auditLogRepository.js';
 import { whatsappService } from './whatsappService.js';
+import { Validator, EMAIL_RE, PHONE_RE, normalizePhone, checkPassword } from '../utils/validators.js';
+
+const INVALID_LOGIN_MESSAGE = 'Email/nomor pendaftaran atau kata sandi salah.';
+// Dummy hash so failed lookups take the same time as a wrong password (prevents timing-based enumeration).
+const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', 10);
 
 function signToken(payload) {
-  return jwt.sign(payload, env.JWT_SECRET, { expiresIn: env.JWT_EXPIRES_IN });
+  return jwt.sign(payload, env.JWT_SECRET, { expiresIn: env.JWT_EXPIRES_IN, algorithm: 'HS256' });
+}
+
+function validateRegistration({ name, email, phone, password }) {
+  const v = new Validator();
+  const cleanName = v.string('name', name, { required: true, min: 3, max: 100, label: 'Nama lengkap', noHtml: true });
+  const cleanEmail = v.string('email', email, { required: true, max: 150, label: 'Email' });
+  if (cleanEmail && !EMAIL_RE.test(cleanEmail)) v.add('email', 'Format email tidak valid.');
+  const rawPhone = v.string('phone', phone, { required: true, max: 20, label: 'Nomor WhatsApp' });
+  const cleanPhone = rawPhone ? normalizePhone(rawPhone) : rawPhone;
+  if (cleanPhone && !PHONE_RE.test(cleanPhone)) v.add('phone', 'Nomor WhatsApp harus nomor Indonesia yang valid (contoh: 081234567890).');
+  checkPassword(v, password);
+  v.throwIfAny('Registrasi gagal.');
+  return { name: cleanName, email: cleanEmail.toLowerCase(), phone: cleanPhone, password };
 }
 
 export const authService = {
-  async register({ name, email, phone, password }) {
-    if (!name || !email || !phone || !password) {
-      throw new AppError('Nama, email, nomor WhatsApp, dan kata sandi wajib diisi.', 400, 'VALIDATION_ERROR');
-    }
+  async register(body = {}) {
+    const { name, email, phone, password } = validateRegistration(body);
 
     const existing = await userRepository.findByEmail(email);
     if (existing) {
@@ -111,21 +127,25 @@ export const authService = {
     return { token, user: created.user };
   },
 
-  async login({ role = 'applicant', identifier, password }) {
-    if (!identifier || !password) {
+  async login({ role = 'applicant', identifier, password } = {}) {
+    if (typeof identifier !== 'string' || typeof password !== 'string' || !identifier.trim() || !password) {
       throw new AppError('Email/nomor pendaftaran dan kata sandi wajib diisi.', 400, 'VALIDATION_ERROR');
     }
+    if (!['admin', 'applicant'].includes(role)) {
+      throw new AppError('Peran login tidak valid.', 400, 'VALIDATION_ERROR');
+    }
+    if (identifier.length > 150 || password.length > 72) {
+      throw new AppError(INVALID_LOGIN_MESSAGE, 401, 'INVALID_CREDENTIALS');
+    }
 
-    const cleanIdentifier = String(identifier).trim();
+    const cleanIdentifier = identifier.trim();
 
     if (role === 'admin') {
       const admin = await userRepository.findByEmail(cleanIdentifier);
-      if (!admin || admin.user_role !== 'admin') {
-        throw new AppError('Akun panitia tidak ditemukan atau tidak memiliki akses admin.', 401, 'INVALID_CREDENTIALS');
-      }
-      const isMatch = await bcrypt.compare(password, admin.password_hash);
-      if (!isMatch) {
-        throw new AppError('Kata sandi salah.', 401, 'INVALID_CREDENTIALS');
+      const validAdmin = admin && admin.user_role === 'admin' && admin.is_active !== 0;
+      const isMatch = await bcrypt.compare(password, validAdmin ? admin.password_hash : DUMMY_HASH);
+      if (!validAdmin || !isMatch) {
+        throw new AppError(INVALID_LOGIN_MESSAGE, 401, 'INVALID_CREDENTIALS');
       }
 
       const user = {
@@ -140,13 +160,10 @@ export const authService = {
     }
 
     const applicantRow = await applicationRepository.findByIdentifier(cleanIdentifier);
-    if (!applicantRow || applicantRow.user_role !== 'applicant') {
-      throw new AppError('Akun calon siswa tidak ditemukan.', 401, 'INVALID_CREDENTIALS');
-    }
-
-    const isMatch = await bcrypt.compare(password, applicantRow.password_hash);
-    if (!isMatch) {
-      throw new AppError('Kata sandi salah.', 401, 'INVALID_CREDENTIALS');
+    const validApplicant = applicantRow && applicantRow.user_role === 'applicant';
+    const isMatch = await bcrypt.compare(password, validApplicant ? applicantRow.password_hash : DUMMY_HASH);
+    if (!validApplicant || !isMatch) {
+      throw new AppError(INVALID_LOGIN_MESSAGE, 401, 'INVALID_CREDENTIALS');
     }
 
     const user = {

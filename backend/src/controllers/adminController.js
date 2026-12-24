@@ -35,8 +35,11 @@ export const adminController = {
         req.params.registrationNumber,
         req.params.docType
       );
+      const safeName = String(fileName || 'berkas').replace(/[^\w.\- ()]/g, '_');
+      const disposition = mimeType === 'application/octet-stream' ? 'attachment' : 'inline';
       res.setHeader('Content-Type', mimeType);
-      res.setHeader('Content-Disposition', `inline; filename="${fileName}"`);
+      res.setHeader('Content-Disposition', `${disposition}; filename="${safeName}"; filename*=UTF-8''${encodeURIComponent(fileName || 'berkas')}`);
+      res.setHeader('Cache-Control', 'private, no-store');
       return res.sendFile(fullPath);
     } catch (err) {
       return next(err);

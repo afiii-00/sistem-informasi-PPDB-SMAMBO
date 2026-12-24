@@ -10,7 +10,7 @@ export function authenticate(req, _res, next) {
 
   const token = authHeader.slice(7).trim();
   try {
-    const decoded = jwt.verify(token, env.JWT_SECRET);
+    const decoded = jwt.verify(token, env.JWT_SECRET, { algorithms: ['HS256'] });
     req.user = decoded;
     return next();
   } catch {

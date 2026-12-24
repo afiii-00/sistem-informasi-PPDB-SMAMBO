@@ -13,6 +13,71 @@ import { announcementRepository } from '../repositories/announcementRepository.j
 import { mapApplicationWithDocs } from './applicantService.js';
 import { mapSettings, mapAnnouncement } from './publicService.js';
 import { whatsappService } from './whatsappService.js';
+import { Validator, EMAIL_RE, isValidDateString, stripTags } from '../utils/validators.js';
+
+const VALID_STATUSES = ['draft', 'submitted', 'under_review', 'needs_revision', 'accepted', 'rejected'];
+
+function validateSettings(payload, current) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new AppError('Data pengaturan tidak valid.', 400, 'VALIDATION_ERROR');
+  }
+  // Partial updates are merged with the current values.
+  const p = { ...current, ...Object.fromEntries(Object.entries(payload).filter(([, val]) => val !== undefined)) };
+  const v = new Validator();
+
+  const out = {
+    academicYear: v.string('academicYear', p.academicYear, { required: true, max: 9, label: 'Tahun ajaran' }),
+    waveName: v.string('waveName', p.waveName, { required: true, max: 50, label: 'Nama gelombang', noHtml: true }),
+    schoolName: v.string('schoolName', p.schoolName, { required: true, max: 150, label: 'Nama sekolah', noHtml: true }),
+    schoolAddress: v.string('schoolAddress', p.schoolAddress, { max: 255, label: 'Alamat sekolah', noHtml: true }) || '',
+    schoolPhone: v.string('schoolPhone', p.schoolPhone, { max: 30, label: 'Telepon sekolah' }) || '',
+    schoolEmail: v.string('schoolEmail', p.schoolEmail, { max: 150, label: 'Email sekolah' }) || '',
+    startDate: p.startDate || null,
+    endDate: p.endDate || null,
+    registrationOpen: p.registrationOpen,
+    quota: Number(p.quota),
+  };
+
+  if (out.academicYear && !/^\d{4}\/\d{4}$/.test(out.academicYear)) v.add('academicYear', 'Tahun ajaran harus format YYYY/YYYY.');
+  if (!Number.isInteger(out.quota) || out.quota < 1 || out.quota > 10000) v.add('quota', 'Kuota harus bilangan bulat 1 - 10000.');
+  if (typeof out.registrationOpen !== 'boolean') {
+    if ([0, 1, '0', '1', 'true', 'false'].includes(out.registrationOpen)) out.registrationOpen = ['1', 1, 'true'].includes(out.registrationOpen);
+    else v.add('registrationOpen', 'Status pendaftaran harus true atau false.');
+  }
+  if (out.startDate && !isValidDateString(out.startDate)) v.add('startDate', 'Tanggal mulai harus format YYYY-MM-DD yang valid.');
+  if (out.endDate && !isValidDateString(out.endDate)) v.add('endDate', 'Tanggal selesai harus format YYYY-MM-DD yang valid.');
+  if (out.startDate && out.endDate && isValidDateString(out.startDate) && isValidDateString(out.endDate) && out.startDate > out.endDate) {
+    v.add('endDate', 'Tanggal selesai tidak boleh sebelum tanggal mulai.');
+  }
+  if (out.schoolEmail && !EMAIL_RE.test(out.schoolEmail)) v.add('schoolEmail', 'Format email sekolah tidak valid.');
+  if (out.schoolPhone && !/^[0-9()+\-\s]+$/.test(out.schoolPhone)) v.add('schoolPhone', 'Telepon sekolah hanya boleh angka, spasi, +, -, dan tanda kurung.');
+
+  v.throwIfAny('Pengaturan gagal disimpan.');
+  return out;
+}
+
+function validateAnnouncement(payload, { partial }) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new AppError('Data pengumuman tidak valid.', 400, 'VALIDATION_ERROR');
+  }
+  const v = new Validator();
+  const out = {};
+  for (const [key, label, max] of [['title', 'Judul pengumuman', 200], ['body', 'Isi pengumuman', 5000]]) {
+    if (partial && payload[key] === undefined) continue;
+    const val = v.string(key, payload[key], { required: true, max, label });
+    if (typeof val === 'string') {
+      out[key] = stripTags(val).trim();
+      if (!out[key]) v.add(key, `${label} wajib diisi.`);
+    }
+  }
+  for (const key of ['isPinned', 'isPublished']) {
+    if (payload[key] === undefined) continue;
+    if (typeof payload[key] !== 'boolean') v.add(key, `${key} harus true atau false.`);
+    else out[key] = payload[key];
+  }
+  v.throwIfAny('Pengumuman gagal disimpan.');
+  return out;
+}
 
 function formatIdDateTime(dateInput) {
   if (!dateInput) return '-';
@@ -91,11 +156,21 @@ export const adminService = {
     };
   },
 
-  async listApplicants(filters) {
+  async listApplicants(rawFilters = {}) {
+    const str = (v) => (typeof v === 'string' ? v.trim().slice(0, 100) : '');
+    const page = Math.max(1, Math.floor(Number(rawFilters.page) || 1));
+    const limit = Math.min(500, Math.max(1, Math.floor(Number(rawFilters.limit) || 100)));
+    const status = str(rawFilters.status);
+    const track = str(rawFilters.track);
+    const filters = {
+      search: str(rawFilters.search),
+      status: VALID_STATUSES.includes(status) ? status : '',
+      track: ['MIPA', 'IPS'].includes(track) ? track : '',
+      page,
+      limit,
+    };
     const { rows, total } = await applicationRepository.findAll(filters);
     const items = await attachDocumentsToApplications(rows);
-    const page = Math.max(1, Number(filters.page || 1));
-    const limit = Number(filters.limit || 100);
     return {
       items,
       meta: {
@@ -128,6 +203,10 @@ export const adminService = {
     }
 
     const fullPath = path.resolve(process.cwd(), doc.storage_path);
+    const uploadsRoot = path.resolve(process.cwd(), 'uploads') + path.sep;
+    if (!fullPath.startsWith(uploadsRoot)) {
+      throw new AppError('Lokasi berkas tidak valid.', 400, 'INVALID_FILE_PATH');
+    }
     if (!fs.existsSync(fullPath)) {
       throw new AppError(
         'File fisik berkas demo belum tersedia di server. Silakan unggah ulang berkas pada akun siswa.',
@@ -412,8 +491,10 @@ export const adminService = {
   },
 
   async updateSettings(payload, adminUser) {
+    const current = mapSettings(await settingsRepository.get()) || {};
+    const merged = validateSettings(payload, current);
     return withTransaction(async (conn) => {
-      const updated = await settingsRepository.update(payload, conn);
+      const updated = await settingsRepository.update(merged, conn);
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
@@ -487,15 +568,16 @@ export const adminService = {
   },
 
   async createAnnouncement(payload, adminUser) {
-    if (!payload.title || !payload.body) {
-      throw new AppError('Judul dan isi pengumuman wajib diisi.', 400, 'VALIDATION_ERROR');
-    }
-    const created = await announcementRepository.create({ ...payload, createdBy: adminUser.id });
+    const clean = validateAnnouncement(payload, { partial: false });
+    const created = await announcementRepository.create({ ...clean, createdBy: adminUser.id });
     return mapAnnouncement(created);
   },
 
   async updateAnnouncement(id, payload) {
-    const updated = await announcementRepository.update(id, payload);
+    if (!/^\d+$/.test(String(id))) {
+      throw new AppError('Pengumuman tidak ditemukan.', 404, 'ANNOUNCEMENT_NOT_FOUND');
+    }
+    const updated = await announcementRepository.update(id, validateAnnouncement(payload, { partial: true }));
     if (!updated) {
       throw new AppError('Pengumuman tidak ditemukan.', 404, 'ANNOUNCEMENT_NOT_FOUND');
     }

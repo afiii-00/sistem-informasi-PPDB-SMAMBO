@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "set-password": "node scripts/setPassword.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

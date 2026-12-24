@@ -1,7 +1,9 @@
+,m            
+
 # REST API Specification — Backend PPDB SMAMBO (`API_SPECH.md`)
 
-**Base URL:** `http://localhost:5000/api/v1`  
-**Content-Type:** `application/json` (kecuali endpoint unggah berkas: `multipart/form-data`, dan ekspor CSV: `text/csv`)  
+**Base URL:** `http://localhost:5000/api/v1`
+**Content-Type:** `application/json` (kecuali endpoint unggah berkas: `multipart/form-data`, dan ekspor CSV: `text/csv`)
 **Autentikasi:** `Authorization: Bearer <jwt_token>`
 
 ---
@@ -11,6 +13,7 @@
 Seluruh endpoint JSON wajib mengembalikan struktur envelope berikut:
 
 ### Success Response
+
 ```json
 {
   "success": true,
@@ -21,6 +24,7 @@ Seluruh endpoint JSON wajib mengembalikan struktur envelope berikut:
 ```
 
 ### Error Response
+
 ```json
 {
   "success": false,
@@ -36,26 +40,29 @@ Seluruh endpoint JSON wajib mengembalikan struktur envelope berikut:
 ```
 
 ### HTTP Status Codes
-| Code | Makna | Penggunaan |
-| :--- | :--- | :--- |
-| `200` | OK | Request GET/PATCH/POST aksi bisnis berhasil |
-| `201` | Created | Registrasi akun atau pembuatan resource baru berhasil |
-| `400` | Bad Request | Format request / parameter tidak valid |
-| `401` | Unauthorized | Token tidak ada, kadaluarsa, atau kredensial salah |
-| `403` | Forbidden | Role tidak diizinkan atau mengakses data milik user lain |
-| `404` | Not Found | Resource (registrasi/dokumen/pesan) tidak ditemukan |
-| `409` | Conflict | Duplikasi data unik (Email, NIK, atau NISN sudah terdaftar) |
-| `422` | Unprocessable Entity | Pelanggaran aturan bisnis / transisi status tidak valid |
-| `500` | Internal Server Error | Kesalahan server atau kegagalan database tak terduga |
+
+| Code    | Makna                 | Penggunaan                                                  |
+| :------ | :-------------------- | :---------------------------------------------------------- |
+| `200` | OK                    | Request GET/PATCH/POST aksi bisnis berhasil                 |
+| `201` | Created               | Registrasi akun atau pembuatan resource baru berhasil       |
+| `400` | Bad Request           | Format request / parameter tidak valid                      |
+| `401` | Unauthorized          | Token tidak ada, kadaluarsa, atau kredensial salah          |
+| `403` | Forbidden             | Role tidak diizinkan atau mengakses data milik user lain    |
+| `404` | Not Found             | Resource (registrasi/dokumen/pesan) tidak ditemukan         |
+| `409` | Conflict              | Duplikasi data unik (Email, NIK, atau NISN sudah terdaftar) |
+| `422` | Unprocessable Entity  | Pelanggaran aturan bisnis / transisi status tidak valid     |
+| `500` | Internal Server Error | Kesalahan server atau kegagalan database tak terduga        |
 
 ---
 
 ## 2. Health Check
 
 ### `GET /api/v1/health`
+
 Memeriksa status aplikasi Express dan konektivitas pool MySQL. *(Publik)*
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -74,9 +81,11 @@ Memeriksa status aplikasi Express dan konektivitas pool MySQL. *(Publik)*
 ## 3. Authentication (`/auth`)
 
 ### `POST /api/v1/auth/register`
+
 Registrasi akun calon siswa baru. Secara atomik membuat `users`, `applications` (`draft`, nomor `REG-YYYY-XXXX`), 4 slot `application_documents` (`missing`), log WhatsApp selamat datang, dan `audit_logs`.
 
 **Request Body:**
+
 ```json
 {
   "name": "Ahmad Faiz Pratama",
@@ -87,6 +96,7 @@ Registrasi akun calon siswa baru. Secara atomik membuat `users`, `applications` 
 ```
 
 **Response `201 Created`:**
+
 ```json
 {
   "success": true,
@@ -108,9 +118,11 @@ Registrasi akun calon siswa baru. Secara atomik membuat `users`, `applications` 
 ```
 
 ### `POST /api/v1/auth/login`
+
 Login untuk **Calon Siswa** (`role: "applicant"`, identifier dapat berupa `email`, `phone`, atau `registrationNumber`) maupun **Panitia Admin** (`role: "admin"`, identifier berupa `email`).
 
 **Request Body:**
+
 ```json
 {
   "role": "applicant",
@@ -120,6 +132,7 @@ Login untuk **Calon Siswa** (`role: "applicant"`, identifier dapat berupa `email
 ```
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -141,9 +154,11 @@ Login untuk **Calon Siswa** (`role: "applicant"`, identifier dapat berupa `email
 ```
 
 ### `GET /api/v1/auth/me`
+
 Mengambil profil user yang sedang login. *(Auth: Bearer JWT)*
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -164,9 +179,11 @@ Mengambil profil user yang sedang login. *(Auth: Bearer JWT)*
 ## 4. Public Endpoints (`/public`)
 
 ### `GET /api/v1/public/info`
+
 Mengambil konfigurasi PPDB aktif untuk halaman Landing & Info Publik.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -188,9 +205,11 @@ Mengambil konfigurasi PPDB aktif untuk halaman Landing & Info Publik.
 ```
 
 ### `GET /api/v1/public/announcements`
+
 Mengambil daftar pengumuman yang berstatus `is_published = 1` (diurutkan `is_pinned DESC, published_at DESC`).
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -213,9 +232,11 @@ Mengambil daftar pengumuman yang berstatus `is_published = 1` (diurutkan `is_pin
 ## 5. Applicant Portal (`/applications`) — *Role: `applicant`*
 
 ### `GET /api/v1/applications/me`
+
 Mengambil data pendaftaran lengkap beserta 4 status dokumen milik calon siswa yang sedang login.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -270,9 +291,11 @@ Mengambil data pendaftaran lengkap beserta 4 status dokumen milik calon siswa ya
 ```
 
 ### `PATCH /api/v1/applications/:registrationNumber`
+
 Menyimpan draf/pembaruan formulir biodata calon siswa. Hanya diizinkan jika `status` masih `draft` atau `needs_revision`.
 
 **Request Body:**
+
 ```json
 {
   "name": "Ahmad Faiz Pratama",
@@ -296,9 +319,11 @@ Menyimpan draf/pembaruan formulir biodata calon siswa. Hanya diizinkan jika `sta
 **Response `200 OK`:** Mengembalikan objek aplikasi yang telah diperbarui (format sama dengan `GET /applications/me`).
 
 ### `POST /api/v1/applications/:registrationNumber/documents/:docType`
+
 Mengunggah berkas persyaratan (`docType`: `kk` | `akta` | `skl` | `foto`). Format `multipart/form-data` dengan field `file` (PDF/JPG/PNG, maks 2 MB). Mengubah `doc_status` menjadi `pending`.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -315,9 +340,11 @@ Mengunggah berkas persyaratan (`docType`: `kk` | `akta` | `skl` | `foto`). Forma
 ```
 
 ### `POST /api/v1/applications/:registrationNumber/submit`
+
 Mengajukan formulir pendaftaran secara final (`draft` / `needs_revision` -> `submitted`). Memvalidasi kelengkapan `name`, `nik` (16 digit), `nisn` (10 digit), `schoolOrigin`, dan membuat log WhatsApp + Audit Log.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -335,9 +362,11 @@ Mengajukan formulir pendaftaran secara final (`draft` / `needs_revision` -> `sub
 ## 6. Admin Portal (`/admin`) — *Role: `admin`*
 
 ### `GET /api/v1/admin/dashboard`
+
 Mengambil ringkasan statistik dashboard panitia.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -359,10 +388,13 @@ Mengambil ringkasan statistik dashboard panitia.
 ```
 
 ### `GET /api/v1/admin/applicants`
+
 Mengambil daftar pendaftar dengan dukungan pencarian & filter.
+
 - **Query Params:** `search` (nama, No. REG, asal sekolah, HP), `status` (`draft`|`submitted`|`under_review`|`needs_revision`|`accepted`|`rejected`), `track` (`MIPA`|`IPS`), `page` (default `1`), `limit` (default `20`).
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -390,12 +422,15 @@ Mengambil daftar pendaftar dengan dukungan pencarian & filter.
 ```
 
 ### `GET /api/v1/admin/applicants/:registrationNumber`
+
 Mengambil detail lengkap pendaftar beserta seluruh dokumennya.
 
 ### `PATCH /api/v1/admin/applicants/:registrationNumber/documents/:docType`
+
 Memverifikasi satu dokumen tertentu (`valid` atau `invalid`).
 
 **Request Body:**
+
 ```json
 {
   "status": "invalid",
@@ -404,6 +439,7 @@ Memverifikasi satu dokumen tertentu (`valid` atau `invalid`).
 ```
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -418,9 +454,11 @@ Memverifikasi satu dokumen tertentu (`valid` atau `invalid`).
 ```
 
 ### `POST /api/v1/admin/applicants/:registrationNumber/approve-documents`
+
 Menyetujui seluruh dokumen (`valid`) dan mengubah status pendaftaran menjadi `under_review` (hanya jika 4 dokumen wajib sudah terunggah). Otomatis mencatat `whatsapp_logs` dan `audit_logs`.
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -434,9 +472,11 @@ Menyetujui seluruh dokumen (`valid`) dan mengubah status pendaftaran menjadi `un
 ```
 
 ### `POST /api/v1/admin/applicants/:registrationNumber/request-revision`
+
 Mengembalikan berkas ke calon siswa (`needs_revision`) dengan catatan wajib.
 
 **Request Body:**
+
 ```json
 {
   "notes": "File scan Kartu Keluarga buram dan tidak terbaca jelas. Harap unggah ulang dokumen yang tajam/asli."
@@ -444,6 +484,7 @@ Mengembalikan berkas ke calon siswa (`needs_revision`) dengan catatan wajib.
 ```
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -458,9 +499,11 @@ Mengembalikan berkas ke calon siswa (`needs_revision`) dengan catatan wajib.
 ```
 
 ### `POST /api/v1/admin/applicants/:registrationNumber/result`
+
 Menetapkan hasil seleksi akhir (`accepted` atau `rejected`). Hanya diizinkan jika status saat ini `under_review`.
 
 **Request Body:**
+
 ```json
 {
   "result": "accepted"
@@ -468,6 +511,7 @@ Menetapkan hasil seleksi akhir (`accepted` atau `rejected`). Hanya diizinkan jik
 ```
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -485,15 +529,19 @@ Menetapkan hasil seleksi akhir (`accepted` atau `rejected`). Hanya diizinkan jik
 ## 7. Reports, Settings, WhatsApp & Audit Logs (`/admin`)
 
 ### `GET /api/v1/admin/reports`
+
 Mengambil rekap data laporan pendaftar berdasarkan query `?type=all|accepted|needs_revision|waiting`.
 
 ### `GET /api/v1/admin/reports/export`
+
 Mengunduh file CSV (`Content-Type: text/csv; charset=utf-8`) berdasarkan `?type=all|accepted|needs_revision|waiting` dengan sanitasi *CSV formula injection* (menambahkan prefix `'` jika sel diawali `=`, `+`, `-`, `@`, `\t`, `\r`).
 
 ### `GET /api/v1/admin/settings` & `PUT /api/v1/admin/settings`
+
 Membaca atau memperbarui konfigurasi `ppdb_settings` (kuota, gelombang, status buka/tutup, tanggal, kontak sekolah).
 
 **Request Body (`PUT`):**
+
 ```json
 {
   "academicYear": "2026/2027",
@@ -510,9 +558,11 @@ Membaca atau memperbarui konfigurasi `ppdb_settings` (kuota, gelombang, status b
 ```
 
 ### `GET /api/v1/admin/whatsapp-logs`
+
 Mengambil daftar log pesan WhatsApp Gateway (mendukung `?status=delivered|failed|queued`).
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -534,12 +584,15 @@ Mengambil daftar log pesan WhatsApp Gateway (mendukung `?status=delivered|failed
 ```
 
 ### `POST /api/v1/admin/whatsapp-logs/:messageCode/retry`
+
 Mengirim ulang pesan WhatsApp yang gagal/tertunda (`MSG-0092`, dll) dan mengubah status menjadi `delivered`.
 
 ### `GET /api/v1/admin/audit-logs`
+
 Mengambil jejak audit aktivitas sistem dan panitia (terbaru lebih dulu, default limit 100).
 
 **Response `200 OK`:**
+
 ```json
 {
   "success": true,
@@ -559,4 +612,5 @@ Mengambil jejak audit aktivitas sistem dan panitia (terbaru lebih dulu, default 
 ```
 
 ### `GET /api/v1/admin/announcements`, `POST`, `PATCH /:id`, `DELETE /:id`
+
 CRUD pengumuman resmi panitia PPDB (`title`, `body`, `isPinned`, `isPublished`).

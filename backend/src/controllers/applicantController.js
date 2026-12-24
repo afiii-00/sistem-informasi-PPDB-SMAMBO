@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { applicantService } from '../services/applicantService.js';
 import { sendSuccess } from '../utils/response.js';
 
@@ -51,6 +52,8 @@ export const applicantController = {
         data,
       });
     } catch (err) {
+      // Do not leave orphaned files on disk when the upload is rejected (e.g. not the owner).
+      if (req.file?.path) fs.rm(req.file.path, { force: true }, () => {});
       return next(err);
     }
   },

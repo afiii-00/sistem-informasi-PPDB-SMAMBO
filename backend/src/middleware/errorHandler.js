@@ -38,9 +38,48 @@ export function errorHandler(err, req, res, _next) {
     });
   }
 
-  if (env.NODE_ENV !== 'production') {
-    console.error('[Unhandled Error]', err);
+  if (err?.name === 'MulterError') {
+    return sendError(res, {
+      statusCode: 400,
+      message: 'Unggahan berkas tidak valid. Kirim satu file pada field "file".',
+      meta: { code: 'INVALID_UPLOAD' },
+    });
   }
+
+  // body-parser errors (malformed JSON, oversized body, bad charset)
+  if (err?.type === 'entity.parse.failed') {
+    return sendError(res, {
+      statusCode: 400,
+      message: 'Format JSON pada request tidak valid.',
+      meta: { code: 'INVALID_JSON' },
+    });
+  }
+
+  if (err?.type === 'entity.too.large') {
+    return sendError(res, {
+      statusCode: 413,
+      message: 'Ukuran data request terlalu besar.',
+      meta: { code: 'PAYLOAD_TOO_LARGE' },
+    });
+  }
+
+  if (err?.status >= 400 && err?.status < 500 && err?.expose) {
+    return sendError(res, {
+      statusCode: err.status,
+      message: 'Request tidak valid.',
+      meta: { code: 'BAD_REQUEST' },
+    });
+  }
+
+  if (['ER_TRUNCATED_WRONG_VALUE', 'ER_DATA_TOO_LONG', 'ER_WARN_DATA_OUT_OF_RANGE', 'ER_TRUNCATED_WRONG_VALUE_FOR_FIELD'].includes(err?.code)) {
+    return sendError(res, {
+      statusCode: 400,
+      message: 'Format atau panjang data tidak valid.',
+      meta: { code: 'VALIDATION_ERROR' },
+    });
+  }
+
+  console.error('[Unhandled Error]', env.NODE_ENV === 'production' ? err?.message : err);
 
   return sendError(res, {
     statusCode: 500,
