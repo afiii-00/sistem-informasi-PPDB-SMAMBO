@@ -1,5 +1,5 @@
 /**
- * Helper formatters untuk Sistem PPDB SMA Muhammadiyah Kota Bogor
+ * Helper formatters untuk Sistem SPMB SMA Muhammadiyah Kota Bogor
  */
 
 export function formatDate(dateString) {

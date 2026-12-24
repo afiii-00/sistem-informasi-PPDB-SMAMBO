@@ -1,6 +1,6 @@
 ,m            
 
-# REST API Specification — Backend PPDB SMAMBO (`API_SPECH.md`)
+# REST API Specification — Backend SPMB SMAMBO (`API_SPECH.md`)
 
 **Base URL:** `http://localhost:5000/api/v1`
 **Content-Type:** `application/json` (kecuali endpoint unggah berkas: `multipart/form-data`, dan ekspor CSV: `text/csv`)
@@ -66,7 +66,7 @@ Memeriksa status aplikasi Express dan konektivitas pool MySQL. *(Publik)*
 ```json
 {
   "success": true,
-  "message": "PPDB SMAMBO Backend is healthy",
+  "message": "SPMB SMAMBO Backend is healthy",
   "data": {
     "status": "ok",
     "database": "connected",
@@ -165,7 +165,7 @@ Mengambil profil user yang sedang login. *(Auth: Bearer JWT)*
   "message": "Profil pengguna berhasil diambil",
   "data": {
     "id": 1,
-    "name": "Panitia PPDB SMAMBO",
+    "name": "Panitia SPMB SMAMBO",
     "email": "panitia@smambo.sch.id",
     "phone": "081100000001",
     "role": "admin"
@@ -180,14 +180,14 @@ Mengambil profil user yang sedang login. *(Auth: Bearer JWT)*
 
 ### `GET /api/v1/public/info`
 
-Mengambil konfigurasi PPDB aktif untuk halaman Landing & Info Publik.
+Mengambil konfigurasi SPMB aktif untuk halaman Landing & Info Publik.
 
 **Response `200 OK`:**
 
 ```json
 {
   "success": true,
-  "message": "Informasi PPDB berhasil diambil",
+  "message": "Informasi SPMB berhasil diambil",
   "data": {
     "academicYear": "2026/2027",
     "waveName": "Gelombang 1",
@@ -198,7 +198,7 @@ Mengambil konfigurasi PPDB aktif untuk halaman Landing & Info Publik.
     "schoolName": "SMA Muhammadiyah Kota Bogor",
     "schoolAddress": "Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat",
     "schoolPhone": "(0251) 832-1234",
-    "schoolEmail": "ppdb@smamuhammadiyahbogor.sch.id"
+    "schoolEmail": "spmb@smamuhammadiyahbogor.sch.id"
   },
   "meta": null
 }
@@ -217,8 +217,8 @@ Mengambil daftar pengumuman yang berstatus `is_published = 1` (diurutkan `is_pin
   "data": [
     {
       "id": 1,
-      "title": "Pembukaan Pendaftaran PPDB Gelombang 1 TP. 2026/2027",
-      "body": "Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon peserta didik baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.",
+      "title": "Pembukaan Pendaftaran SPMB Gelombang 1 TP. 2026/2027",
+      "body": "Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon murid baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.",
       "isPinned": true,
       "publishedAt": "2026-01-15T08:00:00.000Z"
     }
@@ -348,7 +348,7 @@ Mengajukan formulir pendaftaran secara final (`draft` / `needs_revision` -> `sub
 ```json
 {
   "success": true,
-  "message": "Pendaftaran berhasil diajukan ke panitia PPDB",
+  "message": "Pendaftaran berhasil diajukan ke panitia SPMB",
   "data": {
     "registrationNumber": "REG-2026-0038",
     "status": "submitted"
@@ -538,7 +538,7 @@ Mengunduh file CSV (`Content-Type: text/csv; charset=utf-8`) berdasarkan `?type=
 
 ### `GET /api/v1/admin/settings` & `PUT /api/v1/admin/settings`
 
-Membaca atau memperbarui konfigurasi `ppdb_settings` (kuota, gelombang, status buka/tutup, tanggal, kontak sekolah).
+Membaca atau memperbarui konfigurasi `spmb_settings` (kuota, gelombang, status buka/tutup, tanggal, kontak sekolah).
 
 **Request Body (`PUT`):**
 
@@ -553,7 +553,7 @@ Membaca atau memperbarui konfigurasi `ppdb_settings` (kuota, gelombang, status b
   "schoolName": "SMA Muhammadiyah Kota Bogor",
   "schoolAddress": "Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat",
   "schoolPhone": "(0251) 832-1234",
-  "schoolEmail": "ppdb@smamuhammadiyahbogor.sch.id"
+  "schoolEmail": "spmb@smamuhammadiyahbogor.sch.id"
 }
 ```
 
@@ -600,7 +600,7 @@ Mengambil jejak audit aktivitas sistem dan panitia (terbaru lebih dulu, default 
   "data": [
     {
       "id": 1,
-      "actor": "Panitia PPDB (adm_01)",
+      "actor": "Panitia SPMB (adm_01)",
       "action": "Menetapkan hasil seleksi REG-2026-0041 menjadi DITERIMA",
       "entityType": "application",
       "entityCode": "REG-2026-0041",
@@ -613,4 +613,4 @@ Mengambil jejak audit aktivitas sistem dan panitia (terbaru lebih dulu, default 
 
 ### `GET /api/v1/admin/announcements`, `POST`, `PATCH /:id`, `DELETE /:id`
 
-CRUD pengumuman resmi panitia PPDB (`title`, `body`, `isPinned`, `isPublished`).
+CRUD pengumuman resmi panitia SPMB (`title`, `body`, `isPinned`, `isPublished`).

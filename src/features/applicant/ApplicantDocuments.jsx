@@ -65,7 +65,7 @@ export function ApplicantDocuments() {
       </div>
 
       {applicant?.status === 'needs_revision' && applicant?.revisionNotes && (
-        <Alert variant="warning" title="Catatan Perbaikan dari Panitia PPDB" style={{ marginBottom: '24px' }}>
+        <Alert variant="warning" title="Catatan Perbaikan dari Panitia SPMB" style={{ marginBottom: '24px' }}>
           {applicant.revisionNotes}
         </Alert>
       )}

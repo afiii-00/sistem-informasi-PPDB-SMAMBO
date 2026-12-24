@@ -170,7 +170,7 @@ export function CaptchaChallenge({
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <ShieldCheck size={16} color="var(--color-brand-600, #2563eb)" />
           <span style={{ fontSize: '0.78rem', fontWeight: '700', color: 'var(--color-brand-900, #1e3a8a)', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-            Proteksi Anti-Spam PPDB
+            Proteksi Anti-Spam SPMB
           </span>
         </div>
         <span style={{ fontSize: '0.7rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px' }}>

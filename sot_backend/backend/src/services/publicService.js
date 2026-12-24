@@ -5,7 +5,7 @@ import { AppError } from '../utils/AppError.js';
 export async function getPublicInfo() {
   const settings = await settingsRepository.getSettings();
   if (!settings) {
-    throw new AppError('Konfigurasi PPDB belum tersedia', 404, 'NOT_FOUND');
+    throw new AppError('Konfigurasi SPMB belum tersedia', 404, 'NOT_FOUND');
   }
 
   return {

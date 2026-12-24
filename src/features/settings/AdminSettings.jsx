@@ -14,7 +14,7 @@ export function AdminSettings() {
     schoolName: 'SMA Muhammadiyah Kota Bogor',
     schoolAddress: 'Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat',
     schoolPhone: '(0251) 832-1234',
-    schoolEmail: 'ppdb@smamuhammadiyahbogor.sch.id',
+    schoolEmail: 'spmb@smamuhammadiyahbogor.sch.id',
   });
   const [auditLogs, setAuditLogs] = useState([]);
   const [notice, setNotice] = useState(false);
@@ -53,7 +53,7 @@ export function AdminSettings() {
     <div>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-          Pengaturan PPDB & Rekam Jejak Audit
+          Pengaturan SPMB & Rekam Jejak Audit
         </h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
           Kelola kuota pendaftar, periode gelombang, dan inspeksi riwayat aktivitas panitia.
@@ -64,16 +64,16 @@ export function AdminSettings() {
 
       {notice && (
         <Alert variant="success" style={{ marginBottom: '20px' }}>
-          Pengaturan PPDB berhasil disimpan dan peristiwa tercatat di audit log sistem.
+          Pengaturan SPMB berhasil disimpan dan peristiwa tercatat di audit log sistem.
         </Alert>
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
         {/* Settings Form */}
-        <Card title="Konfigurasi Utama PPDB">
+        <Card title="Konfigurasi Utama SPMB">
           <form onSubmit={handleSave}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '12px' }}>
-              <FormField label="Tahun Ajaran PPDB" id="academicYear" required>
+              <FormField label="Tahun Ajaran SPMB" id="academicYear" required>
                 <Input
                   id="academicYear"
                   value={settings.academicYear}
@@ -106,7 +106,7 @@ export function AdminSettings() {
                 />
               </FormField>
 
-              <FormField label="Alamat Sekretariat PPDB" id="schoolAddress" required>
+              <FormField label="Alamat Sekretariat SPMB" id="schoolAddress" required>
                 <Input
                   id="schoolAddress"
                   value={settings.schoolAddress}

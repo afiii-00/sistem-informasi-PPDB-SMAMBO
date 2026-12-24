@@ -6,7 +6,7 @@ export async function getPublicInfo(req, res, next) {
     const data = await publicService.getPublicInfo();
     return sendSuccess(res, {
       statusCode: 200,
-      message: 'Informasi PPDB berhasil diambil',
+      message: 'Informasi SPMB berhasil diambil',
       data,
     });
   } catch (err) {

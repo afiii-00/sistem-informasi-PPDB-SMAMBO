@@ -107,7 +107,7 @@ export function AdminAnnouncements() {
       >
         <div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-            Pengumuman Resmi PPDB
+            Pengumuman Resmi SPMB
           </h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
             Kelola informasi dan pengumuman yang tampil di portal publik dan halaman calon siswa.

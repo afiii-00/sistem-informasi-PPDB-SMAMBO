@@ -101,7 +101,7 @@ export const adminController = {
     try {
       const type = req.query.type || 'all';
       const csv = await adminService.exportReportCsv(type);
-      const fileName = `laporan_ppdb_smambo_${type}_${new Date().toISOString().slice(0, 10)}.csv`;
+      const fileName = `laporan_spmb_smambo_${type}_${new Date().toISOString().slice(0, 10)}.csv`;
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
       return res.status(200).send(csv);
@@ -113,7 +113,7 @@ export const adminController = {
   async getSettings(_req, res, next) {
     try {
       const data = await adminService.getSettings();
-      return sendSuccess(res, { message: 'Pengaturan PPDB berhasil diambil', data });
+      return sendSuccess(res, { message: 'Pengaturan SPMB berhasil diambil', data });
     } catch (err) {
       return next(err);
     }
@@ -122,7 +122,7 @@ export const adminController = {
   async updateSettings(req, res, next) {
     try {
       const data = await adminService.updateSettings(req.body, req.user);
-      return sendSuccess(res, { message: 'Pengaturan PPDB berhasil diperbarui', data });
+      return sendSuccess(res, { message: 'Pengaturan SPMB berhasil diperbarui', data });
     } catch (err) {
       return next(err);
     }

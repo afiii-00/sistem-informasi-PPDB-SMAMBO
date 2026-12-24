@@ -163,10 +163,10 @@ export function ApplicantDashboard() {
       </div>
 
       {/* Info Notice */}
-      <Card title="Pusat Informasi & Bantuan PPDB">
+      <Card title="Pusat Informasi & Bantuan SPMB">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-secondary)', maxWidth: '640px' }}>
-            Jika Anda mengalami kendala teknis atau memiliki pertanyaan seputar jadwal seleksi, silakan hubungi tim helpdesk panitia PPDB SMA Muhammadiyah Kota Bogor melalui WhatsApp resmi.
+            Jika Anda mengalami kendala teknis atau memiliki pertanyaan seputar jadwal seleksi, silakan hubungi tim helpdesk panitia SPMB SMA Muhammadiyah Kota Bogor melalui WhatsApp resmi.
           </p>
           <a
             href="https://wa.me/6281234567890"

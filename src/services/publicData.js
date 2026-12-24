@@ -14,8 +14,8 @@ export const publicData = {
       return [
         {
           id: 1,
-          title: 'Pembukaan Pendaftaran PPDB Gelombang 1 TP. 2026/2027',
-          body: 'Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon peserta didik baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.',
+          title: 'Pembukaan Pendaftaran SPMB Gelombang 1 TP. 2026/2027',
+          body: 'Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon murid baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.',
           isPinned: true,
           publishedAt: '2026-01-15T08:00:00.000Z',
         },
@@ -28,7 +28,7 @@ export const publicData = {
         },
         {
           id: 3,
-          title: 'Layanan Bantuan dan Helpdesk WhatsApp PPDB',
+          title: 'Layanan Bantuan dan Helpdesk WhatsApp SPMB',
           body: 'Jika mengalami kendala pengisian formulir, silakan hubungi tim helpdesk panitia melalui nomor WhatsApp resmi pada hari kerja pukul 08:00 - 15:00 WIB.',
           isPinned: false,
           publishedAt: '2026-01-25T10:00:00.000Z',

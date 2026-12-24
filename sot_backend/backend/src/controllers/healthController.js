@@ -11,7 +11,7 @@ export async function getHealth(req, res, next) {
 
     return sendSuccess(res, {
       statusCode: 200,
-      message: 'PPDB SMAMBO Backend is healthy',
+      message: 'SPMB SMAMBO Backend is healthy',
       data: {
         status: 'ok',
         database: 'connected',

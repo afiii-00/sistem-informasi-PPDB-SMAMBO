@@ -63,10 +63,10 @@ export function InfoPage() {
               letterSpacing: '-0.02em',
             }}
           >
-            Jadwal & Ketentuan PPDB {academicYear}
+            Jadwal & Ketentuan SPMB {academicYear}
           </h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem', marginTop: '10px' }}>
-            Simak tahapan pendaftaran, berkas persyaratan wajib, dan ketentuan seleksi calon peserta didik baru {info?.schoolName || 'SMA Muhammadiyah Kota Bogor'} (Kuota {waveName}: {quota} Siswa).
+            Simak tahapan pendaftaran, berkas persyaratan wajib, dan ketentuan seleksi calon murid baru {info?.schoolName || 'SMA Muhammadiyah Kota Bogor'} (Kuota {waveName}: {quota} Siswa).
           </p>
         </div>
 
@@ -82,12 +82,12 @@ export function InfoPage() {
           {/* Schedule */}
           <Card
             title={`Jadwal Pelaksanaan ${waveName}`}
-            subtitle="Agenda penting seleksi penerimaan peserta didik baru"
+            subtitle="Agenda penting seleksi sistem penerimaan murid baru"
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '16px' }}>
               {[
                 { date: registrationRange, title: 'Pendaftaran Akun & Pengisian Formulir', desc: 'Pengisian biodata diri dan upload berkas kelengkapan online.' },
-                { date: '01 Apr – 05 Apr 2026', title: 'Verifikasi Berkas Panitia', desc: 'Pemeriksaan keabsahan dokumen oleh panitia PPDB.' },
+                { date: '01 Apr – 05 Apr 2026', title: 'Verifikasi Berkas Panitia', desc: 'Pemeriksaan keabsahan dokumen oleh panitia SPMB.' },
                 { date: '10 Apr 2026', title: 'Pengumuman Hasil Seleksi', desc: 'Pengumuman kelulusan di portal dan notifikasi WhatsApp.' },
                 { date: '12 Apr – 20 Apr 2026', title: 'Daftar Ulang Siswa Baru', desc: 'Konfirmasi kehadiran dan administrasi peserta didik yang diterima.' },
               ].map((item, idx) => (

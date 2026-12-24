@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "a7e9b2d1-4f88-4c11-9e2a-ppdb-smambo-2026",
-    "name": "PPDB SMAMBO REST API v1",
-    "description": "Postman Collection lengkap untuk Backend REST API PPDB SMA Muhammadiyah Kota Bogor (Express.js + MySQL + Fonnte WA Gateway).",
+    "_postman_id": "a7e9b2d1-4f88-4c11-9e2a-spmb-smambo-2026",
+    "name": "SPMB SMAMBO REST API v1",
+    "description": "Postman Collection lengkap untuk Backend REST API SPMB SMA Muhammadiyah Kota Bogor (Express.js + MySQL + Fonnte WA Gateway).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -26,7 +26,7 @@
           }
         },
         {
-          "name": "Public PPDB Info",
+          "name": "Public SPMB Info",
           "request": {
             "method": "GET",
             "header": [],
@@ -323,7 +323,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"academicYear\": \"2026/2027\",\n  \"waveName\": \"Gelombang 1\",\n  \"quota\": 200,\n  \"registrationOpen\": true,\n  \"startDate\": \"2026-01-15\",\n  \"endDate\": \"2026-03-30\",\n  \"schoolName\": \"SMA Muhammadiyah Kota Bogor\",\n  \"schoolAddress\": \"Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat\",\n  \"schoolPhone\": \"(0251) 832-1234\",\n  \"schoolEmail\": \"ppdb@smamuhammadiyahbogor.sch.id\"\n}"
+              "raw": "{\n  \"academicYear\": \"2026/2027\",\n  \"waveName\": \"Gelombang 1\",\n  \"quota\": 200,\n  \"registrationOpen\": true,\n  \"startDate\": \"2026-01-15\",\n  \"endDate\": \"2026-03-30\",\n  \"schoolName\": \"SMA Muhammadiyah Kota Bogor\",\n  \"schoolAddress\": \"Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat\",\n  \"schoolPhone\": \"(0251) 832-1234\",\n  \"schoolEmail\": \"spmb@smamuhammadiyahbogor.sch.id\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/admin/settings", "host": ["{{baseUrl}}"], "path": ["admin", "settings"] }
           }
@@ -346,7 +346,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"phone\": \"081234567890\",\n  \"name\": \"Calon Siswa\",\n  \"message\": \"Halo! Ini adalah pesan uji coba dari Panitia PPDB SMAMBO via Fonnte.\"\n}"
+              "raw": "{\n  \"phone\": \"081234567890\",\n  \"name\": \"Calon Siswa\",\n  \"message\": \"Halo! Ini adalah pesan uji coba dari Panitia SPMB SMAMBO via Fonnte.\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/admin/whatsapp-logs/send", "host": ["{{baseUrl}}"], "path": ["admin", "whatsapp-logs", "send"] }
           }

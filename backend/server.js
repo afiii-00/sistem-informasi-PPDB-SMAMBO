@@ -19,15 +19,15 @@ async function warnDefaultAdminPassword() {
 const server = app.listen(env.PORT, async () => {
   try {
     await testConnection();
-    console.log(`[PPDB SMAMBO API] Running on http://localhost:${env.PORT}/api/v1 (MySQL connected)`);
+    console.log(`[SPMB SMAMBO API] Running on http://localhost:${env.PORT}/api/v1 (MySQL connected)`);
     await warnDefaultAdminPassword();
   } catch (err) {
-    console.error('[PPDB SMAMBO API] Server started, but MySQL connection failed:', err.message);
+    console.error('[SPMB SMAMBO API] Server started, but MySQL connection failed:', err.message);
   }
 });
 
 async function shutdown() {
-  console.log('[PPDB SMAMBO API] Shutting down...');
+  console.log('[SPMB SMAMBO API] Shutting down...');
   server.close(async () => {
     await pool.end();
     process.exit(0);

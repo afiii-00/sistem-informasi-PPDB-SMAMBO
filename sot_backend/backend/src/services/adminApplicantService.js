@@ -318,7 +318,7 @@ export async function setSelectionResult(registrationNumber, adminUser, { result
         recipientPhone: app.phone,
         recipientName: app.applicant_name,
         msgType: 'Notifikasi Hasil Seleksi',
-        msgContent: `Berdasarkan hasil seleksi PPDB SMA Muhammadiyah Kota Bogor (${registrationNumber}), Anda dinyatakan ${statusLabel}.`,
+        msgContent: `Berdasarkan hasil seleksi SPMB SMA Muhammadiyah Kota Bogor (${registrationNumber}), Anda dinyatakan ${statusLabel}.`,
         deliveryStatus: 'delivered',
       },
       conn,

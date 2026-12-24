@@ -1,4 +1,4 @@
--- Initial Supabase PostgreSQL schema for PPDB SMAMBO.
+-- Initial Supabase PostgreSQL schema for SPMB SMAMBO.
 -- Tables are private by default and protected by RLS.
 
 create sequence if not exists public.registration_number_seq;
@@ -59,7 +59,7 @@ create table if not exists public.application_documents (
   reviewed_by uuid references public.profiles (id) on delete set null
 );
 
-create table if not exists public.ppdb_settings (
+create table if not exists public.spmb_settings (
   id boolean primary key default true check (id),
   academic_year text not null default '2026/2027',
   wave_name text not null default 'Gelombang 1',
@@ -74,7 +74,7 @@ create table if not exists public.ppdb_settings (
   updated_at timestamptz not null default now()
 );
 
-insert into public.ppdb_settings (id) values (true)
+insert into public.spmb_settings (id) values (true)
 on conflict (id) do nothing;
 
 create table if not exists public.announcements (
@@ -141,7 +141,7 @@ begin
 end;
 $$;
 
-create or replace function public.audit_ppdb_change()
+create or replace function public.audit_spmb_change()
 returns trigger language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -171,10 +171,10 @@ begin
     change_type := 'application';
     change_action := 'Mengunggah dokumen pendaftaran';
     change_details := jsonb_build_object('document_type', new.document_type);
-  elsif tg_table_name = 'ppdb_settings' and tg_op = 'UPDATE' then
+  elsif tg_table_name = 'spmb_settings' and tg_op = 'UPDATE' then
     change_type := 'settings';
-    change_id := 'ppdb';
-    change_action := 'Memperbarui pengaturan PPDB';
+    change_id := 'spmb';
+    change_action := 'Memperbarui pengaturan SPMB';
     change_details := jsonb_build_object('academic_year', new.academic_year, 'quota', new.quota);
   else
     return new;
@@ -190,16 +190,16 @@ create trigger profiles_set_updated_at before update on public.profiles
   for each row execute function public.set_updated_at();
 create trigger applications_set_updated_at before update on public.applications
   for each row execute function public.set_updated_at();
-create trigger settings_set_updated_at before update on public.ppdb_settings
+create trigger settings_set_updated_at before update on public.spmb_settings
   for each row execute function public.set_updated_at();
 create trigger announcements_set_updated_at before update on public.announcements
   for each row execute function public.set_updated_at();
 create trigger applications_audit_update after update on public.applications
-  for each row execute function public.audit_ppdb_change();
+  for each row execute function public.audit_spmb_change();
 create trigger documents_audit_insert after insert on public.application_documents
-  for each row execute function public.audit_ppdb_change();
-create trigger settings_audit_update after update on public.ppdb_settings
-  for each row execute function public.audit_ppdb_change();
+  for each row execute function public.audit_spmb_change();
+create trigger settings_audit_update after update on public.spmb_settings
+  for each row execute function public.audit_spmb_change();
 
 create or replace function public.create_applicant_records()
 returns trigger language plpgsql security definer set search_path = ''
@@ -217,8 +217,8 @@ begin
   return new;
 end;
 $$;
-drop trigger if exists on_auth_user_created_ppdb on auth.users;
-create trigger on_auth_user_created_ppdb after insert on auth.users
+drop trigger if exists on_auth_user_created_spmb on auth.users;
+create trigger on_auth_user_created_spmb after insert on auth.users
   for each row execute function public.create_applicant_records();
 
 create or replace function public.applicant_submit_registration(p_registration_number text)
@@ -333,7 +333,7 @@ grant execute on function public.admin_set_application_result(text, text) to aut
 alter table public.profiles enable row level security;
 alter table public.applications enable row level security;
 alter table public.application_documents enable row level security;
-alter table public.ppdb_settings enable row level security;
+alter table public.spmb_settings enable row level security;
 alter table public.announcements enable row level security;
 alter table public.audit_logs enable row level security;
 alter table public.whatsapp_logs enable row level security;
@@ -367,9 +367,9 @@ create policy "admins_review_documents" on public.application_documents
   for update to authenticated using ((select public.current_user_is_admin()))
   with check ((select public.current_user_is_admin()));
 
-create policy "settings_read_authenticated" on public.ppdb_settings
+create policy "settings_read_authenticated" on public.spmb_settings
   for select to authenticated using (true);
-create policy "admins_manage_settings" on public.ppdb_settings
+create policy "admins_manage_settings" on public.spmb_settings
   for all to authenticated using ((select public.current_user_is_admin()))
   with check ((select public.current_user_is_admin()));
 create policy "published_announcements_read_public" on public.announcements
@@ -386,10 +386,10 @@ create policy "admins_read_whatsapp_logs" on public.whatsapp_logs
   for select to authenticated using ((select public.current_user_is_admin()));
 
 revoke all on public.profiles, public.applications, public.application_documents,
-  public.ppdb_settings, public.announcements, public.audit_logs, public.whatsapp_logs
+  public.spmb_settings, public.announcements, public.audit_logs, public.whatsapp_logs
   from anon, authenticated;
 grant select on public.profiles, public.applications, public.application_documents,
-  public.ppdb_settings, public.announcements, public.audit_logs, public.whatsapp_logs
+  public.spmb_settings, public.announcements, public.audit_logs, public.whatsapp_logs
   to authenticated;
 grant select on public.announcements to anon;
 -- Applicants cannot change ownership, registration number, status or review notes.
@@ -398,24 +398,24 @@ grant update (name, nik, nisn, gender, place_of_birth, date_of_birth, address,
   graduation_year, track) on public.applications to authenticated;
 grant insert (application_id, document_type, storage_path, original_file_name)
   on public.application_documents to authenticated;
-grant update on public.application_documents, public.ppdb_settings,
+grant update on public.application_documents, public.spmb_settings,
   public.announcements to authenticated;
-grant insert on public.ppdb_settings, public.announcements to authenticated;
+grant insert on public.spmb_settings, public.announcements to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('ppdb-documents', 'ppdb-documents', false, 2097152,
+values ('spmb-documents', 'spmb-documents', false, 2097152,
         array['application/pdf', 'image/jpeg', 'image/png'])
 on conflict (id) do update set public = excluded.public,
   file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 create policy "applicants_upload_own_documents" on storage.objects
   for insert to authenticated with check (
-    bucket_id = 'ppdb-documents'
+    bucket_id = 'spmb-documents'
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 create policy "read_own_documents_or_admin" on storage.objects
   for select to authenticated using (
-    bucket_id = 'ppdb-documents' and (
+    bucket_id = 'spmb-documents' and (
       (storage.foldername(name))[1] = (select auth.uid())::text
       or (select public.current_user_is_admin())
     )

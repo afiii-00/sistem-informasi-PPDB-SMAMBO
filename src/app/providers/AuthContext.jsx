@@ -4,7 +4,7 @@ import { env } from '../../lib/env';
 import { apiRequest, getApiToken, setApiToken } from '../../lib/apiClient';
 
 const AuthContext = createContext(null);
-const STORAGE_KEY = 'ppdb_auth_session';
+const STORAGE_KEY = 'spmb_auth_session';
 
 function readMockSession() {
   try {
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
       if (role === 'admin') {
         const adminUser = {
           id: 'adm_01',
-          name: 'Panitia PPDB SMAMBO',
+          name: 'Panitia SPMB SMAMBO',
           email: identifier || 'panitia@smambo.sch.id',
           role: 'admin',
         };

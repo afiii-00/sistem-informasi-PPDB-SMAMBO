@@ -1,6 +1,6 @@
 import { env } from './env';
 
-const TOKEN_KEY = 'ppdb_api_token';
+const TOKEN_KEY = 'spmb_api_token';
 
 export function getApiToken() {
   return localStorage.getItem(TOKEN_KEY) || '';

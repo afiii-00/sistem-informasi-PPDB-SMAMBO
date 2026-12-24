@@ -6,7 +6,7 @@ export async function getSettings(req, res, next) {
     const data = await settingsService.getSettings();
     return sendSuccess(res, {
       statusCode: 200,
-      message: 'Pengaturan PPDB berhasil diambil',
+      message: 'Pengaturan SPMB berhasil diambil',
       data,
     });
   } catch (err) {
@@ -19,7 +19,7 @@ export async function updateSettings(req, res, next) {
     const data = await settingsService.updateSettings(req.user, req.body || {});
     return sendSuccess(res, {
       statusCode: 200,
-      message: 'Pengaturan PPDB berhasil diperbarui',
+      message: 'Pengaturan SPMB berhasil diperbarui',
       data,
     });
   } catch (err) {

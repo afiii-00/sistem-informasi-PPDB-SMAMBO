@@ -62,7 +62,7 @@ export const applicantController = {
     try {
       const data = await applicantService.submitRegistration(req.params.registrationNumber, req.user.id);
       return sendSuccess(res, {
-        message: 'Pendaftaran berhasil diajukan ke panitia PPDB',
+        message: 'Pendaftaran berhasil diajukan ke panitia SPMB',
         data,
       });
     } catch (err) {

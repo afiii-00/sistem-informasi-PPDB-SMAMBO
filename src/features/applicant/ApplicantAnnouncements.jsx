@@ -42,10 +42,10 @@ export function ApplicantAnnouncements() {
     <div>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-          Pengumuman & Informasi PPDB
+          Pengumuman & Informasi SPMB
         </h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
-          Informasi penting dan update berkala dari Panitia PPDB SMA Muhammadiyah Kota Bogor.
+          Informasi penting dan update berkala dari Panitia SPMB SMA Muhammadiyah Kota Bogor.
         </p>
       </div>
 
@@ -56,11 +56,11 @@ export function ApplicantAnnouncements() {
       )}
 
       {loading ? (
-        <LoadingSpinner message="Memuat pengumuman resmi PPDB..." />
+        <LoadingSpinner message="Memuat pengumuman resmi SPMB..." />
       ) : announcements.length === 0 ? (
         <EmptyState
           title="Belum Ada Pengumuman"
-          description="Panitia PPDB belum mempublikasikan pengumuman terbaru."
+          description="Panitia SPMB belum mempublikasikan pengumuman terbaru."
         />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

@@ -1,9 +1,9 @@
 /**
- * Mock Database & Stateful Storage for PPDB SMA Muhammadiyah Kota Bogor
+ * Mock Database & Stateful Storage for SPMB SMA Muhammadiyah Kota Bogor
  * Stores applicants, documents, WhatsApp logs, settings, and audit trails in localStorage.
  */
 
-const DB_KEY = 'ppdb_smambo_db_v1';
+const DB_KEY = 'spmb_smambo_db_v1';
 
 const INITIAL_DATA = {
   settings: {
@@ -16,7 +16,7 @@ const INITIAL_DATA = {
     schoolName: 'SMA Muhammadiyah Kota Bogor',
     schoolAddress: 'Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat',
     schoolPhone: '(0251) 832-1234',
-    schoolEmail: 'ppdb@smamuhammadiyahbogor.sch.id',
+    schoolEmail: 'spmb@smamuhammadiyahbogor.sch.id',
   },
   applicants: [
     {
@@ -213,8 +213,8 @@ const INITIAL_DATA = {
     },
   ],
   auditLogs: [
-    { id: 1, actor: 'Panitia PPDB (adm_01)', action: 'Menetapkan hasil seleksi REG-2026-0041 menjadi DITERIMA', time: '23 Okt 2026, 10:15 WIB' },
-    { id: 2, actor: 'Panitia PPDB (adm_01)', action: 'Mengirim catatan revisi berkas ke REG-2026-0040', time: '22 Okt 2026, 14:00 WIB' },
+    { id: 1, actor: 'Panitia SPMB (adm_01)', action: 'Menetapkan hasil seleksi REG-2026-0041 menjadi DITERIMA', time: '23 Okt 2026, 10:15 WIB' },
+    { id: 2, actor: 'Panitia SPMB (adm_01)', action: 'Mengirim catatan revisi berkas ke REG-2026-0040', time: '22 Okt 2026, 14:00 WIB' },
     { id: 3, actor: 'Sistem', action: 'Nomor registrasi REG-2026-0042 diterbitkan untuk Nabila Nurul Aini', time: '23 Okt 2026, 11:20 WIB' },
   ],
 };
@@ -303,7 +303,7 @@ export const mockDb = {
       recipient: payload.phone,
       name: payload.name,
       type: 'Konfirmasi Registrasi Akun',
-      content: `Selamat datang di PPDB SMA Muhammadiyah Bogor! Akun pendaftaran Anda telah berhasil dibuat dengan No. Pendaftaran: ${regNo}. Silakan lengkapi biodata dan berkas Anda.`,
+      content: `Selamat datang di SPMB SMA Muhammadiyah Bogor! Akun pendaftaran Anda telah berhasil dibuat dengan No. Pendaftaran: ${regNo}. Silakan lengkapi biodata dan berkas Anda.`,
       status: 'delivered',
       time: 'Baru saja',
     });
@@ -342,7 +342,7 @@ export const mockDb = {
         recipient: db.applicants[idx].phone,
         name: db.applicants[idx].name,
         type: 'Konfirmasi Pengajuan Pendaftaran',
-        content: `Berkas pendaftaran Anda (${id}) telah diserahkan dan saat ini masuk antrean verifikasi panitia PPDB SMA Muhammadiyah Kota Bogor.`,
+        content: `Berkas pendaftaran Anda (${id}) telah diserahkan dan saat ini masuk antrean verifikasi panitia SPMB SMA Muhammadiyah Kota Bogor.`,
         status: 'delivered',
         time: 'Baru saja',
       });
@@ -400,7 +400,7 @@ export const mockDb = {
       
       db.auditLogs.unshift({
         id: Date.now(),
-        actor: 'Panitia PPDB',
+        actor: 'Panitia SPMB',
         action: `Seluruh dokumen ${app.name} (${applicantId}) ditandai lengkap dan valid.`,
         time: new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()),
       });
@@ -431,7 +431,7 @@ export const mockDb = {
 
       db.auditLogs.unshift({
         id: Date.now(),
-        actor: 'Panitia PPDB',
+        actor: 'Panitia SPMB',
         action: `Permintaan revisi berkas untuk ${app.name} (${applicantId}): "${notes}"`,
         time: new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()),
       });
@@ -462,7 +462,7 @@ export const mockDb = {
       const isAccepted = result === 'accepted';
       db.auditLogs.unshift({
         id: Date.now(),
-        actor: 'Panitia PPDB',
+        actor: 'Panitia SPMB',
         action: `Penetapan hasil seleksi: ${app.name} (${applicantId}) ditetapkan ${isAccepted ? 'DITERIMA' : 'TIDAK DITERIMA'}`,
         time: new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()),
       });
@@ -475,7 +475,7 @@ export const mockDb = {
         type: 'Pengumuman Hasil Seleksi',
         content: isAccepted
           ? `Selamat! Calon siswa ${app.name} (${applicantId}) dinyatakan DITERIMA di SMA Muhammadiyah Kota Bogor. Silakan lakukan proses daftar ulang sesuai jadwal.`
-          : `Terima kasih telah berpartisipasi dalam seleksi PPDB SMA Muhammadiyah Kota Bogor. Berdasarkan kuota dan hasil seleksi, calon siswa ${app.name} belum dapat kami terima. Tetap semangat.`,
+          : `Terima kasih telah berpartisipasi dalam seleksi SPMB SMA Muhammadiyah Kota Bogor. Berdasarkan kuota dan hasil seleksi, calon siswa ${app.name} belum dapat kami terima. Tetap semangat.`,
         status: 'delivered',
         time: 'Baru saja',
       });
@@ -507,8 +507,8 @@ export const mockDb = {
     db.settings = { ...db.settings, ...newSettings };
     db.auditLogs.unshift({
       id: Date.now(),
-      actor: 'Panitia PPDB',
-      action: `Konfigurasi PPDB diperbarui: Kuota ${db.settings.quota}, Gelombang: ${db.settings.waveName}`,
+      actor: 'Panitia SPMB',
+      action: `Konfigurasi SPMB diperbarui: Kuota ${db.settings.quota}, Gelombang: ${db.settings.waveName}`,
       time: new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()),
     });
     saveDb(db);

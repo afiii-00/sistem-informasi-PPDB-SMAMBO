@@ -47,7 +47,7 @@ export async function submitApplication(req, res, next) {
     const data = await applicantService.submitApplication(req.params.registrationNumber, req.user.id);
     return sendSuccess(res, {
       statusCode: 200,
-      message: 'Pendaftaran berhasil diajukan ke panitia PPDB',
+      message: 'Pendaftaran berhasil diajukan ke panitia SPMB',
       data,
     });
   } catch (err) {

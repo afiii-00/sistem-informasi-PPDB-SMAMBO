@@ -3,7 +3,7 @@ import { pool } from './src/config/database.js';
 import { env } from './src/config/env.js';
 
 const server = app.listen(env.port, () => {
-  console.log(`[Server] PPDB SMAMBO backend listening on http://localhost:${env.port} (${env.nodeEnv})`);
+  console.log(`[Server] SPMB SMAMBO backend listening on http://localhost:${env.port} (${env.nodeEnv})`);
 });
 
 let isShuttingDown = false;

@@ -86,7 +86,7 @@ export function LandingPage() {
             >
               <Sparkles size={16} color="#60A5FA" />
               <span>
-                Portal Resmi PPDB TP. {academicYear} • {waveName} ({registrationOpen ? 'Dibuka' : 'Ditutup'})
+                Portal Resmi SPMB TP. {academicYear} • {waveName} ({registrationOpen ? 'Dibuka' : 'Ditutup'})
               </span>
             </div>
 
@@ -212,7 +212,7 @@ export function LandingPage() {
             {[
               {
                 step: '01',
-                title: 'Buat Akun PPDB',
+                title: 'Buat Akun SPMB',
                 desc: 'Daftarkan diri dengan nama lengkap, nomor WhatsApp, dan kata sandi.',
                 icon: Users,
               },

@@ -56,7 +56,7 @@ export function AdminDashboard() {
     <div>
       <div style={{ marginBottom: '28px' }}>
         <h1 style={{ fontSize: '1.85rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-          Dashboard Ringkasan PPDB
+          Dashboard Ringkasan SPMB
         </h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
           Monitoring pendaftar, antrean verifikasi berkas, dan aktivitas gateway secara terpusat.
@@ -90,7 +90,7 @@ export function AdminDashboard() {
         {/* Recent Applicants */}
         <Card
           title="Pendaftar Terbaru"
-          subtitle="Data pendaftaran yang tercatat di sistem PPDB"
+          subtitle="Data pendaftaran yang tercatat di sistem SPMB"
           action={
             <Link to="/admin/applicants">
               <Button variant="ghost" size="sm" icon={ArrowRight}>

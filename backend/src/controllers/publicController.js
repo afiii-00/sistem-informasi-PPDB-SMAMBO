@@ -6,7 +6,7 @@ export const publicController = {
     try {
       const info = await publicService.getPublicInfo();
       return sendSuccess(res, {
-        message: 'Informasi PPDB berhasil diambil',
+        message: 'Informasi SPMB berhasil diambil',
         data: info,
       });
     } catch (err) {

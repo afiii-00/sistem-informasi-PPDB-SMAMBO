@@ -21,7 +21,7 @@ function formatSettings(row) {
 export async function getSettings() {
   const settings = await settingsRepository.getSettings();
   if (!settings) {
-    throw new AppError('Konfigurasi PPDB belum tersedia', 404, 'NOT_FOUND');
+    throw new AppError('Konfigurasi SPMB belum tersedia', 404, 'NOT_FOUND');
   }
   return formatSettings(settings);
 }
@@ -29,7 +29,7 @@ export async function getSettings() {
 export async function updateSettings(adminUser, payload = {}) {
   const current = await settingsRepository.getSettings();
   if (!current) {
-    throw new AppError('Konfigurasi PPDB belum tersedia', 404, 'NOT_FOUND');
+    throw new AppError('Konfigurasi SPMB belum tersedia', 404, 'NOT_FOUND');
   }
 
   const academicYear =
@@ -59,7 +59,7 @@ export async function updateSettings(adminUser, payload = {}) {
   }
 
   if (errors.length > 0) {
-    throw new AppError('Data pengaturan PPDB tidak valid', 400, 'VALIDATION_ERROR', errors);
+    throw new AppError('Data pengaturan SPMB tidak valid', 400, 'VALIDATION_ERROR', errors);
   }
 
   const updated = await withTransaction(async (conn) => {
@@ -83,9 +83,9 @@ export async function updateSettings(adminUser, payload = {}) {
       {
         actorUserId: adminUser.id,
         actorLabel: `${adminUser.name} (adm_${String(adminUser.id).padStart(2, '0')})`,
-        actionDescription: `Memperbarui pengaturan PPDB (${waveName}, Kuota: ${quota}, Buka: ${registrationOpen ? 'Ya' : 'Tidak'})`,
+        actionDescription: `Memperbarui pengaturan SPMB (${waveName}, Kuota: ${quota}, Buka: ${registrationOpen ? 'Ya' : 'Tidak'})`,
         entityType: 'settings',
-        entityCode: 'ppdb_settings',
+        entityCode: 'spmb_settings',
       },
       conn,
     );

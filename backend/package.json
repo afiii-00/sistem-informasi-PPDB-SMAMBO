@@ -1,7 +1,7 @@
 {
-  "name": "ppdb-smambo-backend",
+  "name": "spmb-smambo-backend",
   "version": "1.0.0",
-  "description": "Backend REST API PPDB SMA Muhammadiyah Kota Bogor (Express + mysql2/promise)",
+  "description": "Backend REST API SPMB SMA Muhammadiyah Kota Bogor (Express + mysql2/promise)",
   "type": "module",
   "main": "server.js",
   "scripts": {

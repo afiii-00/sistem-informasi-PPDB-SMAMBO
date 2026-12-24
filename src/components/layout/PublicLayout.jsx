@@ -39,9 +39,9 @@ export function PublicLayout() {
           fontSize: '0.725rem',
           fontWeight: '700'
         }}>
-          PPDB 2026/2027
+          SPMB 2026/2027
         </span>
-        <span>Pendaftaran Peserta Didik Baru SMA Muhammadiyah Kota Bogor Resmi Dibuka.</span>
+        <span>Pendaftaran Murid Baru SMA Muhammadiyah Kota Bogor Resmi Dibuka.</span>
       </div>
 
       {/* Main Navbar */}
@@ -81,7 +81,7 @@ export function PublicLayout() {
                 SMA MUHAMMADIYAH
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: '600', letterSpacing: '0.04em' }}>
-                KOTA BOGOR · PPDB ONLINE
+                KOTA BOGOR · SPMB ONLINE
               </div>
             </div>
           </Link>
@@ -271,7 +271,7 @@ export function PublicLayout() {
             {/* Quick Links */}
             <div>
               <h5 style={{ color: '#FFFFFF', fontSize: '0.95rem', fontWeight: '700', marginBottom: '16px' }}>
-                Tautan Cepat PPDB
+                Tautan Cepat SPMB
               </h5>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <li>
@@ -292,7 +292,7 @@ export function PublicLayout() {
             {/* School Contact Info */}
             <div>
               <h5 style={{ color: '#FFFFFF', fontSize: '0.95rem', fontWeight: '700', marginBottom: '16px' }}>
-                Sekretariat PPDB
+                Sekretariat SPMB
               </h5>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.875rem' }}>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -305,7 +305,7 @@ export function PublicLayout() {
                 </div>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                   <Mail size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
-                  <span>ppdb@smamuhammadiyahbogor.sch.id</span>
+                  <span>spmb@smamuhammadiyahbogor.sch.id</span>
                 </div>
               </div>
             </div>
@@ -324,10 +324,10 @@ export function PublicLayout() {
             }}
           >
             <div>
-              &copy; 2026 Panitia PPDB SMA Muhammadiyah Kota Bogor. Seluruh Hak Cipta Dilindungi.
+              &copy; 2026 Panitia SPMB SMA Muhammadiyah Kota Bogor. Seluruh Hak Cipta Dilindungi.
             </div>
             <div style={{ fontSize: '0.75rem', color: '#475569' }}>
-              Dokumen ini mengacu pada Source of Truth (SOT) PPDB SMA Muhammadiyah Kota Bogor v1.0.0.
+              Dokumen ini mengacu pada Source of Truth (SOT) SPMB SMA Muhammadiyah Kota Bogor v1.0.0.
             </div>
           </div>
         </div>

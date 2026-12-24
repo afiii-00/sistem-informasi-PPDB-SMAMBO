@@ -256,7 +256,7 @@ export const applicantService = {
       );
 
       const messageCode = generateMessageCode();
-      const msgContent = `Berkas pendaftaran Anda (${app.registration_number}) telah diserahkan dan saat ini masuk antrean verifikasi panitia PPDB SMA Muhammadiyah Kota Bogor.`;
+      const msgContent = `Berkas pendaftaran Anda (${app.registration_number}) telah diserahkan dan saat ini masuk antrean verifikasi panitia SPMB SMA Muhammadiyah Kota Bogor.`;
 
       await whatsappLogRepository.create(
         {

@@ -9,7 +9,7 @@ from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_BREAK
 from pathlib import Path
 
-OUT = Path('Laporan_Proyek_PPDB_SMAMBO.docx')
+OUT = Path('Laporan_Proyek_SPMB_SMAMBO.docx')
 LOGO = Path('public/smambo-logo.png')
 
 def shade(cell, fill):
@@ -86,16 +86,16 @@ for name, size, color in [('Title', 25, '0F172A'), ('Heading 1', 16, '0F172A'), 
 
 footer = sec.footer.paragraphs[0]
 footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-footer.add_run('Laporan Proyek Sistem Informasi PPDB SMAMBO  |  2026').font.size = Pt(8)
+footer.add_run('Laporan Proyek Sistem Informasi SPMB SMAMBO  |  2026').font.size = Pt(8)
 
 # Cover
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 if LOGO.exists(): p.add_run().add_picture(str(LOGO), width=Inches(1.25))
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(18)
 r = p.add_run('LAPORAN PROYEK'); r.bold = True; r.font.size = Pt(13); r.font.color.rgb = RGBColor(37,99,235)
-p = doc.add_paragraph(style='Title'); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.add_run('Sistem Informasi PPDB SMA Muhammadiyah Kota Bogor')
+p = doc.add_paragraph(style='Title'); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.add_run('Sistem Informasi SPMB SMA Muhammadiyah Kota Bogor')
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = p.add_run('Portal Penerimaan Peserta Didik Baru Tahun Ajaran 2026/2027'); r.font.size = Pt(13); r.font.color.rgb = RGBColor(71,85,105)
+r = p.add_run('Portal Sistem Penerimaan Murid Baru Tahun Ajaran 2026/2027'); r.font.size = Pt(13); r.font.color.rgb = RGBColor(71,85,105)
 doc.add_paragraph('')
 t = doc.add_table(rows=4, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
 for row in t.rows:
@@ -109,23 +109,23 @@ borders(t)
 doc.add_page_break()
 
 doc.add_heading('1 Identitas Proyek', level=1)
-p = doc.add_paragraph('Proyek ini menghasilkan sebuah aplikasi web untuk mendukung proses Penerimaan Peserta Didik Baru (PPDB) SMA Muhammadiyah Kota Bogor tahun ajaran 2026/2027. Aplikasi dirancang sebagai portal terintegrasi bagi calon siswa dan panitia sekolah.')
+p = doc.add_paragraph('Proyek ini menghasilkan sebuah aplikasi web untuk mendukung proses Sistem Penerimaan Murid Baru (SPMB) SMA Muhammadiyah Kota Bogor tahun ajaran 2026/2027. Aplikasi dirancang sebagai portal terintegrasi bagi calon siswa dan panitia sekolah.')
 t = doc.add_table(rows=5, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER
-rows = [('Nama aplikasi','Sistem Informasi PPDB SMA Muhammadiyah Kota Bogor (SMAMBO)'),('Jenis aplikasi','Aplikasi web portal PPDB'),('Periode PPDB','Tahun Ajaran 2026/2027'),('Pengembang','[Isi nama dan NIM mahasiswa]'),('Status proyek','Front end dengan mode demo berbasis data dummy dan localStorage')]
+rows = [('Nama aplikasi','Sistem Informasi SPMB SMA Muhammadiyah Kota Bogor (SMAMBO)'),('Jenis aplikasi','Aplikasi web portal SPMB'),('Periode SPMB','Tahun Ajaran 2026/2027'),('Pengembang','[Isi nama dan NIM mahasiswa]'),('Status proyek','Front end dengan mode demo berbasis data dummy dan localStorage')]
 for i,(a,b) in enumerate(rows):
     t.cell(i,0).text=a; t.cell(i,1).text=b; shade(t.cell(i,0),'EFF6FF'); t.cell(i,0).paragraphs[0].runs[0].bold=True
     for c in t.rows[i].cells: set_cell_margins(c); c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
 borders(t)
 
 doc.add_heading('2 Latar Belakang dan Tujuan', level=1)
-doc.add_paragraph('Proses PPDB membutuhkan pengelolaan data yang rapi, mudah dipantau, dan dapat diakses tanpa proses antrean fisik. Jika pendaftaran, pengumpulan berkas, verifikasi, dan pengumuman dilakukan secara terpisah, calon siswa dapat kesulitan mengetahui status berkasnya, sedangkan panitia membutuhkan waktu lebih lama untuk memeriksa data.')
-doc.add_paragraph('Aplikasi ini dibuat untuk menyediakan alur PPDB digital yang lebih terstruktur dan transparan. Calon siswa dapat membuat akun, mengisi formulir, mengunggah dokumen, memantau status pendaftaran, dan menerima informasi perubahan status. Dari sisi panitia, aplikasi menyediakan dashboard, pengelolaan pendaftar, verifikasi berkas, penetapan hasil seleksi, laporan, pengaturan PPDB, serta monitoring notifikasi WhatsApp.')
-doc.add_paragraph('Tujuan utama proyek adalah membuat purwarupa aplikasi PPDB yang mudah digunakan, memiliki pemisahan akses calon siswa dan admin, serta menggambarkan alur kerja PPDB dari pendaftaran sampai pengumuman hasil.')
+doc.add_paragraph('Proses SPMB membutuhkan pengelolaan data yang rapi, mudah dipantau, dan dapat diakses tanpa proses antrean fisik. Jika pendaftaran, pengumpulan berkas, verifikasi, dan pengumuman dilakukan secara terpisah, calon siswa dapat kesulitan mengetahui status berkasnya, sedangkan panitia membutuhkan waktu lebih lama untuk memeriksa data.')
+doc.add_paragraph('Aplikasi ini dibuat untuk menyediakan alur SPMB digital yang lebih terstruktur dan transparan. Calon siswa dapat membuat akun, mengisi formulir, mengunggah dokumen, memantau status pendaftaran, dan menerima informasi perubahan status. Dari sisi panitia, aplikasi menyediakan dashboard, pengelolaan pendaftar, verifikasi berkas, penetapan hasil seleksi, laporan, pengaturan SPMB, serta monitoring notifikasi WhatsApp.')
+doc.add_paragraph('Tujuan utama proyek adalah membuat purwarupa aplikasi SPMB yang mudah digunakan, memiliki pemisahan akses calon siswa dan admin, serta menggambarkan alur kerja SPMB dari pendaftaran sampai pengumuman hasil.')
 
 doc.add_heading('3 Deskripsi dan Fitur Aplikasi', level=1)
 doc.add_heading('3.1 Portal Publik dan Calon Siswa', level=2)
 features = [
-('Halaman beranda','Menampilkan informasi utama sekolah, identitas PPDB, alur pendaftaran, dan tombol pendaftaran.'),
+('Halaman beranda','Menampilkan informasi utama sekolah, identitas SPMB, alur pendaftaran, dan tombol pendaftaran.'),
 ('Informasi dan persyaratan','Menjelaskan jadwal, persyaratan dokumen, tahapan pendaftaran, serta pertanyaan umum.'),
 ('Registrasi dan login','Calon siswa dapat membuat akun menggunakan email dan nomor WhatsApp, terproteksi anti-bot Turnstile/reCAPTCHA.'),
 ('Formulir dan persetujuan data','Formulir bertahap dengan pakta integritas dan persetujuan pemrosesan data pribadi (UU PDP) sebelum diajukan.'),
@@ -148,7 +148,7 @@ admin_features = [
 ('Verifikasi berkas','Pemeriksaan dokumen, persetujuan berkas lengkap, atau permintaan revisi dengan catatan.'),
 ('Penetapan hasil seleksi','Penetapan status diterima atau ditolak dengan konfirmasi tindakan.'),
 ('Laporan dan ekspor','Ekspor data ke CSV serta fitur print preview atau penyimpanan sebagai PDF.'),
-('Pengaturan PPDB','Pengaturan tahun ajaran, gelombang, kuota, jadwal, dan informasi sekolah.'),
+('Pengaturan SPMB','Pengaturan tahun ajaran, gelombang, kuota, jadwal, dan informasi sekolah.'),
 ('Audit trail','Pencatatan aktivitas penting panitia untuk membantu transparansi dan akuntabilitas.'),
 ('WhatsApp Gateway','Monitoring log notifikasi, status pengiriman, nomor penerima yang disamarkan, dan simulasi kirim ulang.'),
 ]
@@ -185,10 +185,10 @@ p=doc.add_paragraph('[Isi tautan video YouTube atau Google Drive di sini]')
 p.runs[0].italic=True; p.runs[0].font.color.rgb=RGBColor(107,114,128)
 
 doc.add_heading('8 Kesimpulan', level=1)
-doc.add_paragraph('Sistem Informasi PPDB SMAMBO merupakan purwarupa portal PPDB yang menggabungkan kebutuhan calon siswa dan panitia sekolah dalam satu aplikasi web. Fitur utama telah mencakup pendaftaran akun, pengisian formulir, pengelolaan dokumen, pemantauan status, verifikasi panitia, penetapan hasil seleksi, laporan, pengaturan, audit trail, serta simulasi notifikasi WhatsApp. Karena proyek yang dibuat berfokus pada front end, data pada mode demo masih menggunakan data dummy dan localStorage, sedangkan integrasi database Supabase dan layanan WhatsApp nyata dapat dikembangkan pada tahap berikutnya.')
+doc.add_paragraph('Sistem Informasi SPMB SMAMBO merupakan purwarupa portal SPMB yang menggabungkan kebutuhan calon siswa dan panitia sekolah dalam satu aplikasi web. Fitur utama telah mencakup pendaftaran akun, pengisian formulir, pengelolaan dokumen, pemantauan status, verifikasi panitia, penetapan hasil seleksi, laporan, pengaturan, audit trail, serta simulasi notifikasi WhatsApp. Karena proyek yang dibuat berfokus pada front end, data pada mode demo masih menggunakan data dummy dan localStorage, sedangkan integrasi database Supabase dan layanan WhatsApp nyata dapat dikembangkan pada tahap berikutnya.')
 
-doc.core_properties.title = 'Laporan Proyek Sistem Informasi PPDB SMAMBO'
-doc.core_properties.subject = 'Laporan proyek aplikasi web PPDB'
+doc.core_properties.title = 'Laporan Proyek Sistem Informasi SPMB SMAMBO'
+doc.core_properties.subject = 'Laporan proyek aplikasi web SPMB'
 doc.core_properties.author = 'Mahasiswa'
 doc.save(OUT)
 print(OUT.resolve())

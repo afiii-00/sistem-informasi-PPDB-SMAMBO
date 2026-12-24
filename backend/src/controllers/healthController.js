@@ -6,7 +6,7 @@ export const healthController = {
     try {
       const dbOk = await testConnection();
       return sendSuccess(res, {
-        message: 'PPDB SMAMBO Backend is healthy',
+        message: 'SPMB SMAMBO Backend is healthy',
         data: {
           status: 'ok',
           database: dbOk ? 'connected' : 'disconnected',

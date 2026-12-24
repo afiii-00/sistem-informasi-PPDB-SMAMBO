@@ -2,13 +2,13 @@ import { pool } from '../config/database.js';
 
 export const settingsRepository = {
   async get(conn = pool) {
-    const [rows] = await conn.execute('SELECT * FROM ppdb_settings WHERE id = 1 LIMIT 1');
+    const [rows] = await conn.execute('SELECT * FROM spmb_settings WHERE id = 1 LIMIT 1');
     return rows[0] || null;
   },
 
   async update(payload, conn = pool) {
     await conn.execute(
-      `INSERT INTO ppdb_settings (
+      `INSERT INTO spmb_settings (
         id, academic_year, wave_name, quota, registration_open, start_date, end_date,
         school_name, school_address, school_phone, school_email
       ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

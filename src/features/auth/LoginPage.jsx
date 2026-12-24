@@ -66,7 +66,7 @@ export function LoginPage() {
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <SchoolLogo size={64} style={{ margin: '0 auto 12px', boxShadow: '0 4px 14px rgba(15, 23, 42, 0.16)' }} />
           <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-            Masuk Portal PPDB
+            Masuk Portal SPMB
           </h2>
           <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginTop: '6px' }}>
             SMA Muhammadiyah Kota Bogor TP. 2026/2027

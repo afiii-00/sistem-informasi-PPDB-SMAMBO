@@ -10,8 +10,8 @@ import { GuestRoute } from '../components/layout/GuestRoute';
 import { NotFound } from '../components/layout/NotFound';
 
 // Public Pages
-import { LandingPage } from '../features/public-ppdb/LandingPage';
-import { InfoPage } from '../features/public-ppdb/InfoPage';
+import { LandingPage } from '../features/public-spmb/LandingPage';
+import { InfoPage } from '../features/public-spmb/InfoPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 

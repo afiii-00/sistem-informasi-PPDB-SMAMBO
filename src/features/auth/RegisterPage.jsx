@@ -180,7 +180,7 @@ export function RegisterPage() {
             </Button>
 
             <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textAlign: 'center', marginTop: '10px', marginBottom: 0, lineHeight: 1.4 }}>
-              Dengan mendaftar, Anda menyetujui pengumpulan dan pemrosesan data akun untuk keperluan seleksi PPDB SMAMBO sesuai ketentuan privasi.
+              Dengan mendaftar, Anda menyetujui pengumpulan dan pemrosesan data akun untuk keperluan seleksi SPMB SMAMBO sesuai ketentuan privasi.
             </p>
           </form>
 

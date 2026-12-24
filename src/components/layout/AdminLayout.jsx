@@ -37,7 +37,7 @@ export function AdminLayout() {
     { label: 'Laporan & Ekspor', path: '/admin/reports', icon: FileSpreadsheet },
     { label: 'WhatsApp Gateway', path: '/admin/whatsapp', icon: MessageSquare },
     { label: 'Pengumuman', path: '/admin/announcements', icon: Megaphone },
-    { label: 'Pengaturan PPDB', path: '/admin/settings', icon: Settings },
+    { label: 'Pengaturan SPMB', path: '/admin/settings', icon: Settings },
   ];
 
   return (
@@ -87,7 +87,7 @@ export function AdminLayout() {
             <SchoolLogo size={40} />
             <div>
               <div style={{ fontWeight: '800', fontSize: '1rem', color: '#FFFFFF', letterSpacing: '-0.01em' }}>
-                PANITIA PPDB
+                PANITIA SPMB
               </div>
               <div style={{ fontSize: '0.725rem', color: '#93C5FD', fontWeight: '500' }}>
                 SMA Muhammadiyah Bogor
@@ -263,7 +263,7 @@ export function AdminLayout() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--color-text)' }}>
-                {user?.name || 'Administrator PPDB'}
+                {user?.name || 'Administrator SPMB'}
               </div>
               <div style={{ fontSize: '0.725rem', color: 'var(--color-text-muted)' }}>
                 Hak Akses: Panitia Seleksi

@@ -77,7 +77,7 @@ export function AdminReports() {
       link.setAttribute('href', encodedUri);
       link.setAttribute(
         'download',
-        `laporan_ppdb_smambo_${reportType}_${new Date().toISOString().slice(0, 10)}.csv`
+        `laporan_spmb_smambo_${reportType}_${new Date().toISOString().slice(0, 10)}.csv`
       );
       document.body.appendChild(link);
       link.click();
@@ -95,7 +95,7 @@ export function AdminReports() {
       {dataError && <Alert variant="danger" style={{ marginBottom: '20px' }}>{dataError}</Alert>}
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-          Laporan & Rekapitulasi Data PPDB
+          Laporan & Rekapitulasi Data SPMB
         </h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
           Ekspor data resmi pendaftar dan penetapan hasil seleksi SMA Muhammadiyah Kota Bogor.

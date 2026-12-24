@@ -32,7 +32,7 @@ export const env = {
     port: dbPort,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD ?? '',
-    name: process.env.DB_NAME || 'ppdb_smambo',
+    name: process.env.DB_NAME || 'spmb_smambo',
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'dev-jwt-secret-change-in-production',

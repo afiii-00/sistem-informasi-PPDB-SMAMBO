@@ -7,14 +7,14 @@ Gunakan prompt ini untuk memulai implementasi **Phase 1 — Project Foundation, 
 ## Prompt Siap Pakai
 
 ```text
-Kerjakan Phase 1 — Project Foundation, Database Pool & Health Check untuk backend PPDB SMAMBO di dalam folder `backend/` (di root workspace `d:\WEB PPDB SMAMBO`).
+Kerjakan Phase 1 — Project Foundation, Database Pool & Health Check untuk backend SPMB SMAMBO di dalam folder `backend/` (di root workspace `d:\WEB SPMB SMAMBO`).
 
 ### Referensi Wajib (Baca Terlebih Dahulu)
 1. `sot_backend/agent.md` (aturan wajib & larangan keras)
 2. `sot_backend/docs/implementation_plan.md` (struktur folder & ruang lingkup Phase 1)
 3. `sot_backend/docs/prd.md` (NFR & arsitektur)
 4. `sot_backend/docs/API_SPECH.md` (Standard Response Envelope & `GET /api/v1/health`)
-5. `sot_backend/database/demoData.sql` (skema & seed database `ppdb_smambo`)
+5. `sot_backend/database/demoData.sql` (skema & seed database `spmb_smambo`)
 
 ### Ruang Lingkup Tugas Phase 1
 1. **Inspect Environment & Database:**
@@ -24,7 +24,7 @@ Kerjakan Phase 1 — Project Foundation, Database Pool & Health Check untuk back
 2. **Setup `backend/package.json` & `.env.example`:**
    - Gunakan `"type": "module"` (ESM) agar konsisten dengan gaya modern JS, atau CommonJS secara konsisten.
    - Install dependencies: `express`, `mysql2`, `dotenv`, `cors`, `helmet`, `morgan`, `bcryptjs`, `jsonwebtoken`, `multer`.
-   - Buat `backend/.env.example` berisi `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME=ppdb_smambo`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`.
+   - Buat `backend/.env.example` berisi `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME=spmb_smambo`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`.
 3. **Konfigurasi Database Pool (`mysql2/promise` tanpa ORM):**
    - Buat `backend/src/config/env.js` untuk membaca & memvalidasi env vars.
    - Buat `backend/src/config/database.js` yang mengekspor `pool` (`mysql.createPool(...)` dengan `waitForConnections: true`, `connectionLimit: 10`), fungsi `testConnection()`, dan helper `withTransaction(callback)`.

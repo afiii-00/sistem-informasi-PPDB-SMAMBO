@@ -82,7 +82,7 @@ export const authService = {
       );
 
       const messageCode = generateMessageCode();
-      const welcomeContent = `Selamat datang di PPDB SMA Muhammadiyah Bogor! Akun pendaftaran Anda telah berhasil dibuat dengan No. Pendaftaran: ${registrationNumber}. Silakan lengkapi biodata dan berkas Anda.`;
+      const welcomeContent = `Selamat datang di SPMB SMA Muhammadiyah Bogor! Akun pendaftaran Anda telah berhasil dibuat dengan No. Pendaftaran: ${registrationNumber}. Silakan lengkapi biodata dan berkas Anda.`;
 
       await whatsappLogRepository.create(
         {

@@ -1,4 +1,4 @@
-# Implementation Plan — Backend PPDB SMAMBO
+# Implementation Plan — Backend SPMB SMAMBO
 
 Dokumen ini merupakan rencana eksekusi bertahap (*phase-gated*) untuk membangun backend **Express.js + MySQL (`mysql2/promise`, tanpa ORM)**. Setiap phase wajib diselesaikan, diverifikasi, dan mendapatkan **approval user** sebelum melangkah ke phase berikutnya.
 
@@ -94,7 +94,7 @@ backend/
 ---
 
 ### Phase 2 — Authentication, Public Info & Admin Dashboard
-- **Tujuan:** Mengimplementasikan autentikasi JWT, RBAC, informasi PPDB publik, pengumuman, dan ringkasan dashboard admin.
+- **Tujuan:** Mengimplementasikan autentikasi JWT, RBAC, informasi SPMB publik, pengumuman, dan ringkasan dashboard admin.
 - **Ruang Lingkup:**
   1. `userRepository.js`, `settingsRepository.js`, `announcementRepository.js`.
   2. `authService.js` & `authController.js`: `POST /api/v1/auth/register` (transaksional: `users` + `applications` + 4 `application_documents` + `whatsapp_logs` + `audit_logs`), `POST /api/v1/auth/login`, `GET /api/v1/auth/me`.
@@ -135,7 +135,7 @@ backend/
 ---
 
 ### Phase 5 — Settings, Announcements, WhatsApp Logs & Audit Trail
-- **Tujuan:** Melengkapi fitur manajemen pengaturan PPDB, CRUD pengumuman, monitoring & retry WhatsApp log, serta audit log.
+- **Tujuan:** Melengkapi fitur manajemen pengaturan SPMB, CRUD pengumuman, monitoring & retry WhatsApp log, serta audit log.
 - **Ruang Lingkup:**
   1. `GET /api/v1/admin/settings` & `PUT /api/v1/admin/settings` (+ `audit_logs`).
   2. `GET /api/v1/admin/announcements`, `POST /api/v1/admin/announcements`, `PATCH /api/v1/admin/announcements/:id`, `DELETE /api/v1/admin/announcements/:id`.
@@ -147,5 +147,5 @@ backend/
 ---
 
 ### Phase 6 — Final Verification & Integration Readiness
-- **Tujuan:** Pengujian menyeluruh *end-to-end* seluruh endpoint API terhadap database `ppdb_smambo`, pemeriksaan keamanan (SQL injection check, RBAC check, payload validation), dan kesiapan integrasi dengan frontend React.
+- **Tujuan:** Pengujian menyeluruh *end-to-end* seluruh endpoint API terhadap database `spmb_smambo`, pemeriksaan keamanan (SQL injection check, RBAC check, payload validation), dan kesiapan integrasi dengan frontend React.
 - **Verifikasi:** Semua endpoint di `API_SPECH.md` lolos uji fungsional & negative test.

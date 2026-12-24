@@ -1,7 +1,7 @@
-# Product Requirements Document (PRD) — Backend PPDB SMAMBO
+# Product Requirements Document (PRD) — Backend SPMB SMAMBO
 
 ## 1. Product Vision
-Menyediakan layanan REST API backend yang andal, aman, dan terstruktur untuk **Sistem Informasi Penerimaan Peserta Didik Baru (PPDB) SMA Muhammadiyah Kota Bogor (SMAMBO)** menggunakan **Express.js** dan **MySQL 8+ (`mysql2/promise` tanpa ORM)**. Backend ini menggantikan penyimpanan mock `localStorage` di frontend menjadi sistem persisten relasional yang mendukung alur pendaftaran calon siswa, verifikasi berkas panitia, penetapan hasil seleksi, simulasi/integrasi WhatsApp Gateway, serta pelaporan dan jejak audit secara real-time.
+Menyediakan layanan REST API backend yang andal, aman, dan terstruktur untuk **Sistem Informasi Penerimaan Murid Baru (SPMB) SMA Muhammadiyah Kota Bogor (SMAMBO)** menggunakan **Express.js** dan **MySQL 8+ (`mysql2/promise` tanpa ORM)**. Backend ini menggantikan penyimpanan mock `localStorage` di frontend menjadi sistem persisten relasional yang mendukung alur pendaftaran calon siswa, verifikasi berkas panitia, penetapan hasil seleksi, simulasi/integrasi WhatsApp Gateway, serta pelaporan dan jejak audit secara real-time.
 
 ---
 
@@ -31,17 +31,17 @@ Menyediakan layanan REST API backend yang andal, aman, dan terstruktur untuk **S
 
 | Actor | Role Code | Deskripsi & Hak Akses |
 | :--- | :--- | :--- |
-| **Pengunjung Publik** | `guest` | Melihat informasi PPDB aktif (gelombang, kuota, jadwal, kontak sekolah) dan pengumuman publik. |
+| **Pengunjung Publik** | `guest` | Melihat informasi SPMB aktif (gelombang, kuota, jadwal, kontak sekolah) dan pengumuman publik. |
 | **Calon Siswa** | `applicant` | Registrasi akun, login, mengisi/menyimpan draf formulir biodata, mengunggah 4 berkas wajib (`kk`, `akta`, `skl`, `foto`), mengajukan pendaftaran final, dan memantau status + catatan revisi. |
-| **Panitia Admin** | `admin` | Melihat ringkasan dashboard & kuota, mengelola daftar pendaftar, memverifikasi dokumen, meminta revisi berkas, menetapkan hasil seleksi (`accepted`/`rejected`), mengekspor laporan CSV, mengelola pengaturan PPDB & pengumuman, memantau log WhatsApp (+ retry), dan membaca audit trail. |
+| **Panitia Admin** | `admin` | Melihat ringkasan dashboard & kuota, mengelola daftar pendaftar, memverifikasi dokumen, meminta revisi berkas, menetapkan hasil seleksi (`accepted`/`rejected`), mengekspor laporan CSV, mengelola pengaturan SPMB & pengumuman, memantau log WhatsApp (+ retry), dan membaca audit trail. |
 
 ---
 
 ## 5. Database Schema Overview
-Mengacu penuh pada [demoData.sql](file:///d:/WEB%20PPDB%20SMAMBO/sot_backend/database/demoData.sql) (MySQL 8+, `InnoDB`, `utf8mb4_unicode_ci`):
+Mengacu penuh pada [demoData.sql](file:///d:/WEB%20SPMB%20SMAMBO/sot_backend/database/demoData.sql) (MySQL 8+, `InnoDB`, `utf8mb4_unicode_ci`):
 
 1. **`users`**: Menyimpan kredensial login (`email`, `password_hash`, `full_name`, `phone`, `user_role` [`applicant`|`admin`], `is_active`).
-2. **`ppdb_settings`**: Konfigurasi tunggal (`id = 1`) berisi `academic_year`, `wave_name`, `quota`, `registration_open`, `start_date`, `end_date`, serta profil sekolah (`school_name`, `school_address`, `school_phone`, `school_email`).
+2. **`spmb_settings`**: Konfigurasi tunggal (`id = 1`) berisi `academic_year`, `wave_name`, `quota`, `registration_open`, `start_date`, `end_date`, serta profil sekolah (`school_name`, `school_address`, `school_phone`, `school_email`).
 3. **`applications`**: Data utama pendaftaran calon siswa (`user_id`, `registration_number` format `REG-YYYY-XXXX`, biodata diri, data orang tua, asal sekolah, `track` [`MIPA`|`IPS`], `average_score`, `application_status` [`draft`|`submitted`|`under_review`|`needs_revision`|`accepted`|`rejected`], `revision_notes`). Memiliki constraint unik `(academic_year, nik)` dan `(academic_year, nisn)`.
 4. **`application_documents`**: Menyimpan status & metadata 4 berkas wajib per pendaftaran (`doc_type` [`kk`|`akta`|`skl`|`foto`], `doc_label`, `original_file_name`, `storage_path`, `doc_status` [`missing`|`pending`|`valid`|`invalid`], `review_notes`, `reviewed_by`).
 5. **`announcements`**: Pengumuman resmi panitia (`title`, `body`, `is_pinned`, `is_published`, `published_at`).
@@ -54,7 +54,7 @@ Mengacu penuh pada [demoData.sql](file:///d:/WEB%20PPDB%20SMAMBO/sot_backend/dat
 
 - **FR-01: Health Check & System Readiness** — Endpoint `GET /api/v1/health` memverifikasi status server Express dan konektivitas pool MySQL (`SELECT 1`).
 - **FR-02: Autentikasi & Manajemen Sesi JWT** — Mendukung `POST /api/v1/auth/register` (otomatis membuat user `applicant`, record `applications` berstatus `draft` dengan nomor `REG-2026-XXXX`, 4 slot `application_documents` berstatus `missing`, log WhatsApp selamat datang, dan audit log dalam 1 transaksi), `POST /api/v1/auth/login` (mendukung email atau nomor registrasi/HP untuk siswa, serta email untuk admin), dan `GET /api/v1/auth/me`.
-- **FR-03: Informasi PPDB & Pengumuman Publik** — Endpoint publik untuk membaca ringkasan `ppdb_settings` (status buka/tutup, gelombang, kuota, jadwal) dan daftar `announcements` yang berstatus `is_published = 1`.
+- **FR-03: Informasi SPMB & Pengumuman Publik** — Endpoint publik untuk membaca ringkasan `spmb_settings` (status buka/tutup, gelombang, kuota, jadwal) dan daftar `announcements` yang berstatus `is_published = 1`.
 - **FR-04: Pengisian & Simpan Draf Formulir Calon Siswa** — Calon siswa dapat membaca (`GET /api/v1/applications/me`) dan memperbarui biodata, data orang tua, asal sekolah, serta peminatan (`MIPA`/`IPS`) pada status `draft` atau `needs_revision`.
 - **FR-05: Unggah Berkas Persyaratan** — Calon siswa dapat mengunggah file (`PDF`, `JPG`, `PNG`, maksimal 2 MB) untuk tipe dokumen `kk`, `akta`, `skl`, `foto`. Mengubah `doc_status` menjadi `pending` dan mencatat audit log.
 - **FR-06: Pengajuan Pendaftaran Final (`submit`)** — Memvalidasi kelengkapan field wajib (`applicant_name`, `nik` 16 digit, `nisn` 10 digit, `school_origin`) dan mengubah `application_status` dari `draft`/`needs_revision` menjadi `submitted`, mengosongkan `revision_notes`, serta mencatat log WhatsApp & audit log secara atomik.
@@ -63,7 +63,7 @@ Mengacu penuh pada [demoData.sql](file:///d:/WEB%20PPDB%20SMAMBO/sot_backend/dat
 - **FR-09: Verifikasi Berkas & Permintaan Revisi** — Panitia dapat memverifikasi dokumen satuan (`valid`/`invalid`), menyetujui seluruh berkas sekaligus (`approveAllDocuments` -> status aplikasi menjadi `under_review`), atau meminta perbaikan berkas (`requestRevision` dengan catatan wajib -> status `needs_revision`). Setiap aksi mencatat audit log dan log WhatsApp.
 - **FR-10: Penetapan Hasil Seleksi** — Panitia dapat menetapkan status kelulusan (`accepted` atau `rejected`) hanya untuk aplikasi yang berstatus `under_review`, disertai pencatatan audit log dan notifikasi WhatsApp.
 - **FR-11: Laporan & Ekspor CSV Ter-sanitasi** — Menyediakan data rekapitulasi berdasarkan filter (`all`, `accepted`, `needs_revision`, `waiting`) serta endpoint ekspor CSV yang melakukan sanitasi karakter awal `=`, `+`, `-`, `@`, `\t`, `\r` untuk mencegah *CSV formula injection*.
-- **FR-12: Pengaturan PPDB, Pengumuman, Log WhatsApp & Audit Trail** — Panitia dapat memperbarui `ppdb_settings`, mengelola `announcements`, melihat & melakukan *retry* pengiriman pada `whatsapp_logs`, serta meninjau `audit_logs`.
+- **FR-12: Pengaturan SPMB, Pengumuman, Log WhatsApp & Audit Trail** — Panitia dapat memperbarui `spmb_settings`, mengelola `announcements`, melihat & melakukan *retry* pengiriman pada `whatsapp_logs`, serta meninjau `audit_logs`.
 
 ---
 

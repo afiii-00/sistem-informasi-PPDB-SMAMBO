@@ -71,7 +71,7 @@ export function ApplicantStatus() {
       .join('');
 
     const printedAt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
-    const proofTitle = isAccepted ? 'BUKTI KELULUSAN SELEKSI PPDB' : 'BUKTI PENDAFTARAN PESERTA DIDIK BARU';
+    const proofTitle = isAccepted ? 'BUKTI KELULUSAN SELEKSI SPMB' : 'BUKTI PENDAFTARAN MURID BARU';
 
     const printWindow = window.open('', '_blank', 'width=860,height=720');
     if (!printWindow) {
@@ -129,9 +129,9 @@ export function ApplicantStatus() {
           <div class="footer">
             <div>Dicetak pada: ${escapeHtml(printedAt)}</div>
             <div class="sign">
-              <div>Panitia PPDB SMAMBO</div>
+              <div>Panitia SPMB SMAMBO</div>
               <div class="sign-space"></div>
-              <div><strong>Sekretariat PPDB</strong></div>
+              <div><strong>Sekretariat SPMB</strong></div>
             </div>
           </div>
         </body>
@@ -144,7 +144,7 @@ export function ApplicantStatus() {
 
   const timeline = [
     {
-      title: 'Pembuatan Akun PPDB',
+      title: 'Pembuatan Akun SPMB',
       date: '23 Oktober 2026',
       done: true,
       desc: 'Akun pendaftar berhasil dibuat dan diverifikasi.',
@@ -176,7 +176,7 @@ export function ApplicantStatus() {
         ? 'Selamat! Anda dinyatakan DITERIMA di SMA Muhammadiyah Kota Bogor.'
         : isRejected
         ? 'Terima kasih atas partisipasi Anda.'
-        : 'Pengumuman resmi sesuai jadwal kalender PPDB.',
+        : 'Pengumuman resmi sesuai jadwal kalender SPMB.',
     },
   ];
 
@@ -188,7 +188,7 @@ export function ApplicantStatus() {
           Pelacakan Status Resmi Pendaftaran
         </h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
-          Pantau proses verifikasi dokumen dan pengumuman hasil seleksi peserta didik baru.
+          Pantau proses verifikasi dokumen dan pengumuman hasil seleksi murid baru.
         </p>
       </div>
 
@@ -230,7 +230,7 @@ export function ApplicantStatus() {
 
             {isSubmitted && (
               <Alert variant="info" title="Menunggu Pemeriksaan Panitia">
-                Formulir Anda telah terkirim. Panitia PPDB sedang menjadwalkan pemeriksaan keabsahan dokumen persyaratan.
+                Formulir Anda telah terkirim. Panitia SPMB sedang menjadwalkan pemeriksaan keabsahan dokumen persyaratan.
               </Alert>
             )}
 
@@ -256,7 +256,7 @@ export function ApplicantStatus() {
 
             {isAccepted && (
               <Alert variant="success" title="Selamat! Anda Dinyatakan Diterima">
-                Calon peserta didik dinyatakan <strong>DITERIMA</strong> pada Program Peminatan {applicant?.track || 'MIPA'} SMA Muhammadiyah Kota Bogor TP. 2026/2027. Silakan hubungi sekretariat PPDB atau datang ke sekolah untuk daftar ulang.
+                Calon peserta didik dinyatakan <strong>DITERIMA</strong> pada Program Peminatan {applicant?.track || 'MIPA'} SMA Muhammadiyah Kota Bogor TP. 2026/2027. Silakan hubungi sekretariat SPMB atau datang ke sekolah untuk daftar ulang.
               </Alert>
             )}
 

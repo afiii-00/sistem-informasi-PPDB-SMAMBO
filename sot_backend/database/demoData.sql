@@ -1,14 +1,14 @@
 -- ============================================================================
--- PPDB SMA Muhammadiyah Kota Bogor (SMAMBO) - Backend MySQL 8+ Schema & Seed
+-- SPMB SMA Muhammadiyah Kota Bogor (SMAMBO) - Backend MySQL 8+ Schema & Seed
 -- Source of Truth: src/mocks/mockDb.js & supabase/migrations/202611110001_initial_schema.sql
 -- Engine: MySQL 8.0+ (InnoDB, utf8mb4_unicode_ci)
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS `ppdb_smambo`
+CREATE DATABASE IF NOT EXISTS `spmb_smambo`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `ppdb_smambo`;
+USE `spmb_smambo`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -32,9 +32,9 @@ CREATE TABLE IF NOT EXISTS `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
--- 2. Table: ppdb_settings (Konfigurasi Gelombang & Identitas Sekolah)
+-- 2. Table: spmb_settings (Konfigurasi Gelombang & Identitas Sekolah)
 -- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `ppdb_settings` (
+CREATE TABLE IF NOT EXISTS `spmb_settings` (
   `id` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `academic_year` VARCHAR(20) NOT NULL DEFAULT '2026/2027',
   `wave_name` VARCHAR(100) NOT NULL DEFAULT 'Gelombang 1',
@@ -114,7 +114,7 @@ CREATE TABLE IF NOT EXISTS `application_documents` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
--- 5. Table: announcements (Pengumuman Resmi Panitia PPDB)
+-- 5. Table: announcements (Pengumuman Resmi Panitia SPMB)
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `announcements` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -182,7 +182,7 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
 --   Siswa  : calon.siswa@demo.id   / siswa123 (dan akun pendaftar lainnya)
 --   Hash di bawah adalah hash bcrypt asli (cost 10) dari password demo di atas.
 INSERT INTO `users` (`id`, `email`, `password_hash`, `full_name`, `phone`, `user_role`, `is_active`, `created_at`) VALUES
-(1, 'panitia@smambo.sch.id', '$2a$10$hBsAYrFaxkIjOH8BZGDaJelpdSyBt4yTdcJLkncKhzd2qMxrh2hMu', 'Panitia PPDB SMAMBO', '081100000001', 'admin', 1, '2026-10-20 08:00:00'),
+(1, 'panitia@smambo.sch.id', '$2a$10$hBsAYrFaxkIjOH8BZGDaJelpdSyBt4yTdcJLkncKhzd2qMxrh2hMu', 'Panitia SPMB SMAMBO', '081100000001', 'admin', 1, '2026-10-20 08:00:00'),
 (2, 'nabila.nurul@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Nabila Nurul Aini', '081299887766', 'applicant', 1, '2026-10-23 11:20:00'),
 (3, 'rizky.ramadhan@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Muhammad Rizky Ramadhan', '085711223344', 'applicant', 1, '2026-10-23 10:10:00'),
 (4, 'zahra.kirana@gmail.com', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Zahra Putri Kirana', '081344556677', 'applicant', 1, '2026-10-22 13:40:00'),
@@ -190,9 +190,9 @@ INSERT INTO `users` (`id`, `email`, `password_hash`, `full_name`, `phone`, `user
 (6, 'calon.siswa@demo.id', '$2a$10$bGjiGnjVwff1Htep2Q0XQulGu5r0/5fkyevgVkpvP9xZLuyg2dECG', 'Ahmad Faiz Pratama', '081234567890', 'applicant', 1, '2026-10-21 09:15:00')
 ON DUPLICATE KEY UPDATE `full_name` = VALUES(`full_name`);
 
--- 2. Seed PPDB Settings
-INSERT INTO `ppdb_settings` (`id`, `academic_year`, `wave_name`, `quota`, `registration_open`, `start_date`, `end_date`, `school_name`, `school_address`, `school_phone`, `school_email`) VALUES
-(1, '2026/2027', 'Gelombang 1', 200, 1, '2026-01-15', '2026-03-30', 'SMA Muhammadiyah Kota Bogor', 'Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat', '(0251) 832-1234', 'ppdb@smamuhammadiyahbogor.sch.id')
+-- 2. Seed SPMB Settings
+INSERT INTO `spmb_settings` (`id`, `academic_year`, `wave_name`, `quota`, `registration_open`, `start_date`, `end_date`, `school_name`, `school_address`, `school_phone`, `school_email`) VALUES
+(1, '2026/2027', 'Gelombang 1', 200, 1, '2026-01-15', '2026-03-30', 'SMA Muhammadiyah Kota Bogor', 'Jl. Mayor Oking Jaya Atmaja No. 27, Kota Bogor, Jawa Barat', '(0251) 832-1234', 'spmb@smamuhammadiyahbogor.sch.id')
 ON DUPLICATE KEY UPDATE
   `academic_year` = VALUES(`academic_year`),
   `wave_name` = VALUES(`wave_name`),
@@ -260,9 +260,9 @@ ON DUPLICATE KEY UPDATE `doc_status` = VALUES(`doc_status`);
 
 -- 5. Seed Announcements (3 Pengumuman dari ApplicantAnnouncements.jsx)
 INSERT INTO `announcements` (`id`, `title`, `body`, `is_pinned`, `is_published`, `published_at`, `created_by`) VALUES
-(1, 'Pembukaan Pendaftaran PPDB Gelombang 1 TP. 2026/2027', 'Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon peserta didik baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.', 1, 1, '2026-01-15 08:00:00', 1),
+(1, 'Pembukaan Pendaftaran SPMB Gelombang 1 TP. 2026/2027', 'Pendaftaran gelombang 1 dibuka secara online untuk seluruh calon murid baru. Dapatkan keringanan biaya pendaftaran bagi 50 pendaftar pertama.', 1, 1, '2026-01-15 08:00:00', 1),
 (2, 'Ketentuan dan Panduan Scan Berkas Dokumen', 'Pastikan dokumen yang diunggah terbaca dengan jelas dan tidak buram untuk mempercepat proses verifikasi oleh tim panitia.', 0, 1, '2026-01-20 09:00:00', 1),
-(3, 'Layanan Bantuan dan Helpdesk WhatsApp PPDB', 'Jika mengalami kendala pengisian formulir, silakan hubungi tim helpdesk panitia melalui nomor WhatsApp resmi pada hari kerja pukul 08:00 - 15:00 WIB.', 0, 1, '2026-01-25 10:00:00', 1)
+(3, 'Layanan Bantuan dan Helpdesk WhatsApp SPMB', 'Jika mengalami kendala pengisian formulir, silakan hubungi tim helpdesk panitia melalui nomor WhatsApp resmi pada hari kerja pukul 08:00 - 15:00 WIB.', 0, 1, '2026-01-25 10:00:00', 1)
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`);
 
 -- 6. Seed WhatsApp Logs (4 Log dari mockDb.js)
@@ -277,8 +277,8 @@ ON DUPLICATE KEY UPDATE `delivery_status` = VALUES(`delivery_status`);
 
 -- 7. Seed Audit Logs (3 Log dari mockDb.js)
 INSERT INTO `audit_logs` (`id`, `actor_user_id`, `actor_label`, `action_description`, `entity_type`, `entity_code`, `created_at`) VALUES
-(1, 1, 'Panitia PPDB (adm_01)', 'Menetapkan hasil seleksi REG-2026-0041 menjadi DITERIMA', 'application', 'REG-2026-0041', '2026-10-23 10:15:00'),
-(2, 1, 'Panitia PPDB (adm_01)', 'Mengirim catatan revisi berkas ke REG-2026-0040', 'application', 'REG-2026-0040', '2026-10-22 14:00:00'),
+(1, 1, 'Panitia SPMB (adm_01)', 'Menetapkan hasil seleksi REG-2026-0041 menjadi DITERIMA', 'application', 'REG-2026-0041', '2026-10-23 10:15:00'),
+(2, 1, 'Panitia SPMB (adm_01)', 'Mengirim catatan revisi berkas ke REG-2026-0040', 'application', 'REG-2026-0040', '2026-10-22 14:00:00'),
 (3, NULL, 'Sistem', 'Nomor registrasi REG-2026-0042 diterbitkan untuk Nabila Nurul Aini', 'application', 'REG-2026-0042', '2026-10-23 11:20:00')
 ON DUPLICATE KEY UPDATE `action_description` = VALUES(`action_description`);
 

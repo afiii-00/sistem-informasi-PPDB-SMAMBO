@@ -15,7 +15,7 @@ is connected yet.
    the Vite dev server after editing `.env.local`. Keep demo and production projects
    separate and use fictional demo records.
 
-The private `ppdb-documents` bucket accepts PDF/JPG/PNG files up to 2 MB. Store
+The private `spmb-documents` bucket accepts PDF/JPG/PNG files up to 2 MB. Store
 files beneath a path beginning with the user's Auth UUID. WhatsApp messages are
 written to the database log, but sending and retrying through a real provider
 requires a separate server-side gateway integration.

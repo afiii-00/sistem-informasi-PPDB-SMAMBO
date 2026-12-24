@@ -15,7 +15,7 @@ export async function getSettings(conn = pool) {
        school_phone,
        school_email,
        updated_at
-     FROM ppdb_settings
+     FROM spmb_settings
      WHERE id = 1
      LIMIT 1`,
   );
@@ -38,7 +38,7 @@ export async function updateSettings(
   conn = pool,
 ) {
   await conn.execute(
-    `UPDATE ppdb_settings
+    `UPDATE spmb_settings
      SET academic_year = ?,
          wave_name = ?,
          quota = ?,

@@ -247,7 +247,7 @@ export function ApplicantRegistration() {
                   onChange={(e) => handleChange('motherName', e.target.value)}
                 />
               </FormField>
-              <FormField label="Nomor WhatsApp Orang Tua" id="parentPhone" required helperText="Untuk konfirmasi berkas dan notifikasi PPDB">
+              <FormField label="Nomor WhatsApp Orang Tua" id="parentPhone" required helperText="Untuk konfirmasi berkas dan notifikasi SPMB">
                 <Input
                   id="parentPhone"
                   placeholder="0812xxxxxxxx"
@@ -367,7 +367,7 @@ export function ApplicantRegistration() {
                   <strong style={{ color: 'var(--color-brand-950)', display: 'block', marginBottom: '4px' }}>
                     Pernyataan Kebenaran Data & Persetujuan Pemrosesan Data Pribadi (UU PDP)
                   </strong>
-                  Saya menyatakan bahwa seluruh data calon siswa dan orang tua/wali yang diisikan adalah benar, sah, dan dapat dipertanggungjawabkan. Saya memberikan persetujuan kepada Panitia PPDB SMA Muhammadiyah Kota Bogor untuk menyimpan dan memproses data pribadi tersebut semata-mata untuk keperluan seleksi dan administrasi penerimaan siswa baru Tahun Ajaran 2026/2027.
+                  Saya menyatakan bahwa seluruh data calon siswa dan orang tua/wali yang diisikan adalah benar, sah, dan dapat dipertanggungjawabkan. Saya memberikan persetujuan kepada Panitia SPMB SMA Muhammadiyah Kota Bogor untuk menyimpan dan memproses data pribadi tersebut semata-mata untuk keperluan seleksi dan administrasi penerimaan siswa baru Tahun Ajaran 2026/2027.
                 </label>
               </div>
             </div>

@@ -75,7 +75,7 @@ export async function exportReportCsv(type = 'all') {
 
   const csvContent = buildSanitizedCsv(headers, matrix);
   return {
-    filename: `laporan-ppdb-${validType}.csv`,
+    filename: `laporan-spmb-${validType}.csv`,
     csvContent,
   };
 }

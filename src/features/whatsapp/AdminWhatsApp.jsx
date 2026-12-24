@@ -17,7 +17,7 @@ export function AdminWhatsApp() {
   const [sendForm, setSendForm] = useState({
     phone: '',
     name: '',
-    message: 'Halo! Ini adalah pesan resmi dari Panitia PPDB SMA Muhammadiyah Kota Bogor.',
+    message: 'Halo! Ini adalah pesan resmi dari Panitia SPMB SMA Muhammadiyah Kota Bogor.',
   });
 
   const loadData = async () => {
@@ -95,7 +95,7 @@ export function AdminWhatsApp() {
             WhatsApp Gateway & Riwayat Notifikasi
           </h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
-            Monitoring pengiriman notifikasi otomatis PPDB ke nomor WhatsApp calon siswa dan orang tua.
+            Monitoring pengiriman notifikasi otomatis SPMB ke nomor WhatsApp calon siswa dan orang tua.
           </p>
         </div>
         <Button variant="primary" icon={Send} onClick={() => setSendModalOpen(true)}>

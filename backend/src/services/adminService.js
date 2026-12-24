@@ -256,7 +256,7 @@ export const adminService = {
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
-          actorLabel: `Panitia PPDB (${adminUser.email})`,
+          actorLabel: `Panitia SPMB (${adminUser.email})`,
           actionDescription: `Memverifikasi dokumen ${docType.toUpperCase()} milik ${app.registration_number} menjadi ${status.toUpperCase()}`,
           entityType: 'application',
           entityCode: app.registration_number,
@@ -291,7 +291,7 @@ export const adminService = {
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
-          actorLabel: 'Panitia PPDB',
+          actorLabel: 'Panitia SPMB',
           actionDescription: `Seluruh dokumen ${app.applicant_name} (${app.registration_number}) ditandai lengkap dan valid.`,
           entityType: 'application',
           entityCode: app.registration_number,
@@ -344,7 +344,7 @@ export const adminService = {
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
-          actorLabel: 'Panitia PPDB',
+          actorLabel: 'Panitia SPMB',
           actionDescription: `Permintaan revisi berkas untuk ${app.applicant_name} (${app.registration_number}): "${cleanNotes}"`,
           entityType: 'application',
           entityCode: app.registration_number,
@@ -401,7 +401,7 @@ export const adminService = {
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
-          actorLabel: 'Panitia PPDB',
+          actorLabel: 'Panitia SPMB',
           actionDescription: `Penetapan hasil seleksi: ${app.applicant_name} (${app.registration_number}) ditetapkan ${isAccepted ? 'DITERIMA' : 'TIDAK DITERIMA'}`,
           entityType: 'application',
           entityCode: app.registration_number,
@@ -413,7 +413,7 @@ export const adminService = {
       const messageCode = generateMessageCode();
       const msgContent = isAccepted
         ? `Selamat! Calon siswa ${app.applicant_name} (${app.registration_number}) dinyatakan DITERIMA di SMA Muhammadiyah Kota Bogor. Silakan lakukan proses daftar ulang sesuai jadwal.`
-        : `Terima kasih telah berpartisipasi dalam seleksi PPDB SMA Muhammadiyah Kota Bogor. Berdasarkan kuota dan hasil seleksi, calon siswa ${app.applicant_name} belum dapat kami terima. Tetap semangat.`;
+        : `Terima kasih telah berpartisipasi dalam seleksi SPMB SMA Muhammadiyah Kota Bogor. Berdasarkan kuota dan hasil seleksi, calon siswa ${app.applicant_name} belum dapat kami terima. Tetap semangat.`;
 
       await whatsappLogRepository.create(
         {
@@ -498,10 +498,10 @@ export const adminService = {
       await auditLogRepository.create(
         {
           actorUserId: adminUser.id,
-          actorLabel: 'Panitia PPDB',
-          actionDescription: `Konfigurasi PPDB diperbarui: Kuota ${updated.quota}, Gelombang: ${updated.wave_name}`,
+          actorLabel: 'Panitia SPMB',
+          actionDescription: `Konfigurasi SPMB diperbarui: Kuota ${updated.quota}, Gelombang: ${updated.wave_name}`,
           entityType: 'settings',
-          entityCode: 'ppdb',
+          entityCode: 'spmb',
         },
         conn
       );
@@ -547,7 +547,7 @@ export const adminService = {
 
     await auditLogRepository.create({
       actorUserId: adminUser.id,
-      actorLabel: 'Panitia PPDB',
+      actorLabel: 'Panitia SPMB',
       actionDescription: `Mengirim pesan WhatsApp manual (${messageCode}) ke ${cleanPhone}`,
       entityType: 'whatsapp',
       entityCode: messageCode,

@@ -10,7 +10,7 @@ export const env = {
   DB_PORT: Number(process.env.DB_PORT || 3306),
   DB_USER: process.env.DB_USER || 'root',
   DB_PASSWORD: process.env.DB_PASSWORD || '',
-  DB_NAME: process.env.DB_NAME || 'ppdb_smambo',
+  DB_NAME: process.env.DB_NAME || 'spmb_smambo',
   JWT_SECRET: process.env.JWT_SECRET || '',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '1d',
   CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -20,7 +20,7 @@ export const env = {
 };
 
 // A missing/weak JWT secret lets anyone forge admin tokens. Refuse to start without a strong one.
-if (!env.JWT_SECRET || env.JWT_SECRET.length < 32 || env.JWT_SECRET === 'ppdb_smambo_dev_secret') {
+if (!env.JWT_SECRET || env.JWT_SECRET.length < 32 || env.JWT_SECRET === 'spmb_smambo_dev_secret') {
   if (env.NODE_ENV === 'production') {
     throw new Error('JWT_SECRET wajib diisi minimal 32 karakter acak di environment production.');
   }

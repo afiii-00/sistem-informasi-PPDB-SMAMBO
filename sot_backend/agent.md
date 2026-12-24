@@ -1,12 +1,12 @@
-# Backend Agent Contract — PPDB SMAMBO (`agent.md`)
+# Backend Agent Contract — SPMB SMAMBO (`agent.md`)
 
-Dokumen ini adalah kontrak kerja wajib bagi AI Agent atau developer yang membangun dan memelihara backend **PPDB SMA Muhammadiyah Kota Bogor (SMAMBO)**.
+Dokumen ini adalah kontrak kerja wajib bagi AI Agent atau developer yang membangun dan memelihara backend **SPMB SMA Muhammadiyah Kota Bogor (SMAMBO)**.
 
 ---
 
 ## 1. Project Identity
-- **Nama Proyek:** Backend REST API PPDB SMAMBO
-- **Target Konsumen:** Frontend React PPDB SMAMBO (`src/services/applicantData.js`, `src/services/adminData.js`, `src/app/providers/AuthContext.jsx`)
+- **Nama Proyek:** Backend REST API SPMB SMAMBO
+- **Target Konsumen:** Frontend React SPMB SMAMBO (`src/services/applicantData.js`, `src/services/adminData.js`, `src/app/providers/AuthContext.jsx`)
 - **Tech Stack:** Node.js + Express.js + MySQL 8+ (`mysql2/promise`) — **Tanpa ORM**
 - **Arsitektur:** Modular Layered Architecture (`routes` -> `controllers` -> `services` -> `repositories` -> `mysql2/promise`)
 
