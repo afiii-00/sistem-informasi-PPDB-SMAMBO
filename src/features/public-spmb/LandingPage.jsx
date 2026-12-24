@@ -42,7 +42,7 @@ export function LandingPage() {
       {/* Hero Section */}
       <section
         style={{
-          backgroundImage: 'linear-gradient(90deg, rgba(5, 20, 43, 0.88) 0%, rgba(7, 31, 64, 0.72) 52%, rgba(7, 31, 64, 0.42) 100%), url("/smambo-school.png")',
+          backgroundImage: 'linear-gradient(90deg, rgba(5, 20, 43, 0.88) 0%, rgba(7, 31, 64, 0.72) 52%, rgba(7, 31, 64, 0.42) 100%), url("/smambo-school.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center 48%',
           color: '#FFFFFF',

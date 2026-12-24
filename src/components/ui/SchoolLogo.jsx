@@ -7,6 +7,7 @@ export function SchoolLogo({ size = 44, style = {} }) {
       alt="Logo SMA Muhammadiyah Kota Bogor"
       width={size}
       height={size}
+      decoding="async"
       style={{
         width: size,
         height: size,
