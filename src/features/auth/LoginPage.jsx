@@ -22,14 +22,19 @@ export function LoginPage() {
     e.preventDefault();
     setError('');
 
-    if (!email || !password) {
+    // Fallback to DOM values so browser autofill works even if React onChange did not fire yet.
+    const form = e.currentTarget;
+    const submittedEmail = (email || form?.elements?.email?.value || '').trim();
+    const submittedPassword = password || form?.elements?.password?.value || '';
+
+    if (!submittedEmail || !submittedPassword) {
       setError(`Harap masukkan ${useMock ? 'email/nomor WhatsApp' : 'email'} dan kata sandi.`);
       return;
     }
 
     try {
       setIsLoading(true);
-      await login(role, email, password);
+      await login(role, submittedEmail, submittedPassword);
       setIsLoading(false);
 
       const target = role === 'admin' ? '/admin/dashboard' : '/applicant/dashboard';

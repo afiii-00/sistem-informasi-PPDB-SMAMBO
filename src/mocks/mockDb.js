@@ -489,16 +489,35 @@ export const mockDb = {
   // WhatsApp & Settings
   getWhatsAppLogs: () => getDb().whatsAppLogs,
   
-  retryWhatsAppMessage: (msgId) => {
+  retryWhatsAppMessage: (msgId, result = {}) => {
     const db = getDb();
     const msg = db.whatsAppLogs.find((m) => m.id === msgId);
     if (msg) {
-      msg.status = 'delivered';
+      msg.status = result.status || 'delivered';
+      msg.errorMessage = result.errorMessage || null;
       msg.time = 'Baru saja (Retry)';
       saveDb(db);
       return msg;
     }
     return null;
+  },
+
+  addWhatsAppLog: ({ phone, name, type = 'Pesan Manual Panitia', message, status = 'sent', errorMessage = null }) => {
+    const db = getDb();
+    const entry = {
+      id: `MSG-${Math.floor(1000 + Math.random() * 9000)}`,
+      applicantId: '',
+      recipient: phone,
+      name: name || 'Calon Siswa',
+      type,
+      content: message,
+      status,
+      errorMessage,
+      time: 'Baru saja',
+    };
+    db.whatsAppLogs.unshift(entry);
+    saveDb(db);
+    return entry;
   },
 
   getSettings: () => getDb().settings,

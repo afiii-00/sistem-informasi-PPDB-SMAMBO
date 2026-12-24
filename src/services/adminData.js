@@ -2,6 +2,26 @@ import { env } from '../lib/env';
 import { apiFetchBlob, apiRequest } from '../lib/apiClient';
 import { mockDb } from '../mocks/mockDb';
 
+async function sendViaServerlessFonnte({ phone, message }) {
+  try {
+    const response = await fetch('/api/whatsapp/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone, message }),
+    });
+    const payload = await response.json().catch(() => null);
+    if (!payload) {
+      return { status: 'failed', errorMessage: `HTTP ${response.status}: Endpoint /api/whatsapp/send tidak merespons JSON.` };
+    }
+    return {
+      status: payload.data?.status || (payload.success ? 'sent' : 'failed'),
+      errorMessage: payload.data?.errorMessage || (payload.success ? null : payload.message || 'Gagal mengirim via Fonnte.'),
+    };
+  } catch (err) {
+    return { status: 'failed', errorMessage: err?.message || 'Gagal menghubungi endpoint WhatsApp.' };
+  }
+}
+
 export const adminData = {
   async getApplicants() {
     if (env.USE_MOCK) return mockDb.getApplicants();
@@ -63,7 +83,15 @@ export const adminData = {
   },
 
   async retryWhatsAppMessage(messageId) {
-    if (env.USE_MOCK) return mockDb.retryWhatsAppMessage(messageId);
+    if (env.USE_MOCK) {
+      const existing = mockDb.getWhatsAppLogs().find((m) => m.id === messageId);
+      if (!existing) return null;
+      const relay = await sendViaServerlessFonnte({
+        phone: existing.recipient,
+        message: existing.content,
+      });
+      return mockDb.retryWhatsAppMessage(messageId, relay);
+    }
     const res = await apiRequest(`/admin/whatsapp-logs/${encodeURIComponent(messageId)}/retry`, {
       method: 'POST',
     });
@@ -71,7 +99,19 @@ export const adminData = {
   },
 
   async sendWhatsAppMessage(payload) {
-    if (env.USE_MOCK) return payload;
+    if (env.USE_MOCK) {
+      const relay = await sendViaServerlessFonnte({
+        phone: payload.phone,
+        message: payload.message,
+      });
+      return mockDb.addWhatsAppLog({
+        phone: payload.phone,
+        name: payload.name,
+        message: payload.message,
+        status: relay.status,
+        errorMessage: relay.errorMessage,
+      });
+    }
     const res = await apiRequest('/admin/whatsapp-logs/send', {
       method: 'POST',
       body: payload,
