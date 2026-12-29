@@ -1,6 +1,7 @@
 import { env } from '../lib/env';
 import { apiRequest } from '../lib/apiClient';
 import { mockDb } from '../mocks/mockDb';
+import { dispatchLatestMockWhatsApp } from '../lib/whatsappRelay';
 
 export const applicantData = {
   async getApplicantById(registrationNumber) {
@@ -19,7 +20,11 @@ export const applicantData = {
   },
 
   async submitRegistration(registrationNumber) {
-    if (env.USE_MOCK) return mockDb.submitRegistration(registrationNumber);
+    if (env.USE_MOCK) {
+      const app = mockDb.submitRegistration(registrationNumber);
+      if (app) await dispatchLatestMockWhatsApp(mockDb);
+      return app;
+    }
     const res = await apiRequest(`/applications/${encodeURIComponent(registrationNumber)}/submit`, {
       method: 'POST',
     });

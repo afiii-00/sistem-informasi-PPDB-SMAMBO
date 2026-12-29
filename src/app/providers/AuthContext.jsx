@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { mockDb } from '../../mocks/mockDb';
 import { env } from '../../lib/env';
 import { apiRequest, getApiToken, setApiToken } from '../../lib/apiClient';
+import { dispatchLatestMockWhatsApp } from '../../lib/whatsappRelay';
 
 const AuthContext = createContext(null);
 const STORAGE_KEY = 'spmb_auth_session';
@@ -132,6 +133,7 @@ export function AuthProvider({ children }) {
       }
 
       const newApplicant = mockDb.createApplicant({ name, email, phone });
+      await dispatchLatestMockWhatsApp(mockDb);
       const appUser = {
         id: newApplicant.id,
         name: newApplicant.name,

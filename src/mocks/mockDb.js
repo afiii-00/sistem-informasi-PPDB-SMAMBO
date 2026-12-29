@@ -489,6 +489,18 @@ export const mockDb = {
   // WhatsApp & Settings
   getWhatsAppLogs: () => getDb().whatsAppLogs,
   
+  updateWhatsAppLogStatus: (msgId, result = {}) => {
+    const db = getDb();
+    const msg = db.whatsAppLogs.find((m) => m.id === msgId);
+    if (msg) {
+      msg.status = result.status || 'sent';
+      msg.errorMessage = result.errorMessage || null;
+      saveDb(db);
+      return msg;
+    }
+    return null;
+  },
+
   retryWhatsAppMessage: (msgId, result = {}) => {
     const db = getDb();
     const msg = db.whatsAppLogs.find((m) => m.id === msgId);

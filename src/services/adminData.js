@@ -1,26 +1,7 @@
 import { env } from '../lib/env';
 import { apiFetchBlob, apiRequest } from '../lib/apiClient';
 import { mockDb } from '../mocks/mockDb';
-
-async function sendViaServerlessFonnte({ phone, message }) {
-  try {
-    const response = await fetch('/api/whatsapp/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, message }),
-    });
-    const payload = await response.json().catch(() => null);
-    if (!payload) {
-      return { status: 'failed', errorMessage: `HTTP ${response.status}: Endpoint /api/whatsapp/send tidak merespons JSON.` };
-    }
-    return {
-      status: payload.data?.status || (payload.success ? 'sent' : 'failed'),
-      errorMessage: payload.data?.errorMessage || (payload.success ? null : payload.message || 'Gagal mengirim via Fonnte.'),
-    };
-  } catch (err) {
-    return { status: 'failed', errorMessage: err?.message || 'Gagal menghubungi endpoint WhatsApp.' };
-  }
-}
+import { sendViaServerlessFonnte, dispatchLatestMockWhatsApp } from '../lib/whatsappRelay';
 
 export const adminData = {
   async getApplicants() {
@@ -57,7 +38,11 @@ export const adminData = {
   },
 
   async approveAllDocuments(registrationNumber) {
-    if (env.USE_MOCK) return mockDb.approveAllDocuments(registrationNumber);
+    if (env.USE_MOCK) {
+      const app = mockDb.approveAllDocuments(registrationNumber);
+      if (app) await dispatchLatestMockWhatsApp(mockDb);
+      return app;
+    }
     const res = await apiRequest(`/admin/applicants/${encodeURIComponent(registrationNumber)}/approve-documents`, {
       method: 'POST',
     });
@@ -65,7 +50,11 @@ export const adminData = {
   },
 
   async requestRevision(registrationNumber, notes) {
-    if (env.USE_MOCK) return mockDb.requestRevision(registrationNumber, notes);
+    if (env.USE_MOCK) {
+      const app = mockDb.requestRevision(registrationNumber, notes);
+      if (app) await dispatchLatestMockWhatsApp(mockDb);
+      return app;
+    }
     const res = await apiRequest(`/admin/applicants/${encodeURIComponent(registrationNumber)}/request-revision`, {
       method: 'POST',
       body: { notes },
@@ -74,7 +63,11 @@ export const adminData = {
   },
 
   async setResult(registrationNumber, result) {
-    if (env.USE_MOCK) return mockDb.setResult(registrationNumber, result);
+    if (env.USE_MOCK) {
+      const app = mockDb.setResult(registrationNumber, result);
+      if (app) await dispatchLatestMockWhatsApp(mockDb);
+      return app;
+    }
     const res = await apiRequest(`/admin/applicants/${encodeURIComponent(registrationNumber)}/result`, {
       method: 'POST',
       body: { result },
