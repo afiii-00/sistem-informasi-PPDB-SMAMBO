@@ -4,9 +4,13 @@
   "description": "Backend REST API SPMB SMA Muhammadiyah Kota Bogor (Express + mysql2/promise)",
   "type": "module",
   "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/initDb.js && node server.js",
     "dev": "node --watch server.js",
+    "db:init": "node scripts/initDb.js",
     "set-password": "node scripts/setPassword.js"
   },
   "dependencies": {

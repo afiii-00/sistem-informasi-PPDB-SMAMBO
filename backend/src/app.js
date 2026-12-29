@@ -18,7 +18,13 @@ if (env.TRUST_PROXY) {
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(
   cors({
-    origin: env.CORS_ORIGIN,
+    origin: (origin, callback) => {
+      // Allow non-browser requests (curl, health checks, Postman) with no Origin header.
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (env.CORS_ORIGINS.includes(normalized)) return callback(null, true);
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
