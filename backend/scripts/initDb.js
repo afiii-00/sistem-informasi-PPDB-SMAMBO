@@ -22,6 +22,7 @@ async function connectWithRetry(retries = 5, delayMs = 2000) {
         database: env.DB_NAME,
         multipleStatements: true,
         charset: 'utf8mb4',
+        allowPublicKeyRetrieval: true,
       });
     } catch (err) {
       if (attempt === retries) throw err;

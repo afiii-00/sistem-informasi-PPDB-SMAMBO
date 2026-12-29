@@ -13,6 +13,8 @@ export const pool = mysql.createPool({
   charset: 'utf8mb4',
   // Return DATE columns as 'YYYY-MM-DD' strings (avoids timezone shifts and "Sat Jan 01" formatting bugs).
   dateStrings: ['DATE'],
+  // Needed for MySQL 8.4+/9 caching_sha2_password over Railway's internal private network.
+  allowPublicKeyRetrieval: true,
 });
 
 export async function testConnection() {

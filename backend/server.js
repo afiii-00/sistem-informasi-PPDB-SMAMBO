@@ -16,7 +16,7 @@ async function warnDefaultAdminPassword() {
   }
 }
 
-const server = app.listen(env.PORT, async () => {
+const server = app.listen(env.PORT, '0.0.0.0', async () => {
   try {
     await testConnection();
     console.log(`[SPMB SMAMBO API] Running on http://localhost:${env.PORT}/api/v1 (MySQL connected)`);
