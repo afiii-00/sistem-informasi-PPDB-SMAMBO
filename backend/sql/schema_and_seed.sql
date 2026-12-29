@@ -1,4 +1,4 @@
-﻿-- ============================================================================
+-- ============================================================================
 -- SPMB SMA Muhammadiyah Kota Bogor (SMAMBO) - Backend MySQL 8+ Schema & Seed
 -- Source of Truth: src/mocks/mockDb.js & supabase/migrations/202611110001_initial_schema.sql
 -- Engine: MySQL 8.0+ (InnoDB, utf8mb4_unicode_ci)

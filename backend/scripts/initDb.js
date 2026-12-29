@@ -43,7 +43,7 @@ async function main() {
     }
 
     console.log(`[db:init] Menginisialisasi skema & data awal ke database "${env.DB_NAME}"...`);
-    const sql = fs.readFileSync(sqlPath, 'utf8');
+    const sql = fs.readFileSync(sqlPath, 'utf8').replace(/^\uFEFF/, '');
     await conn.query(sql);
     const [tables] = await conn.query('SHOW TABLES');
     console.log(`[db:init] Selesai! ${tables.length} tabel siap digunakan.`);
