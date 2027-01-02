@@ -3,11 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
 import { FormField, Input } from '../../components/ui/FormField';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { Alert } from '../../components/ui/Alert';
+import { AuthModalShell } from '../../components/layout/AuthModalShell';
 import { useAuth } from '../../app/providers/AuthContext';
 import { isValidEmail, isValidIndonesianPhone } from '../../lib/validators';
-import { SchoolLogo } from '../../components/ui/SchoolLogo';
 import { CaptchaChallenge } from '../../components/ui/CaptchaChallenge';
 
 export function RegisterPage() {
@@ -74,37 +73,21 @@ export function RegisterPage() {
   };
 
   return (
-    <div
-      style={{
-        minHeight: '80vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '40px 16px',
-      }}
+    <AuthModalShell
+      title="Registrasi Akun SPMB"
+      subtitle="Calon Siswa Baru • SMA Muhammadiyah Kota Bogor TP. 2026/2027"
+      maxWidth="480px"
     >
-      <div style={{ width: '100%', maxWidth: '480px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <SchoolLogo size={64} style={{ margin: '0 auto 12px', boxShadow: '0 4px 14px rgba(15, 23, 42, 0.16)' }} />
-          <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-brand-950)', margin: 0 }}>
-            Registrasi Akun Calon Siswa
-          </h2>
-          <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginTop: '6px' }}>
-            SMA Muhammadiyah Kota Bogor TP. 2026/2027
-          </p>
-        </div>
-
-        <Card>
-          {notice && (
-            <Alert variant="success" style={{ marginBottom: '16px' }}>
-              {notice}
-            </Alert>
-          )}
-          {error && (
-            <Alert variant="danger" style={{ marginBottom: '16px' }}>
-              {error}
-            </Alert>
-          )}
+      {notice && (
+        <Alert variant="success" style={{ marginBottom: '16px' }}>
+          {notice}
+        </Alert>
+      )}
+      {error && (
+        <Alert variant="danger" style={{ marginBottom: '16px' }}>
+          {error}
+        </Alert>
+      )}
 
           <form onSubmit={handleRegister}>
             <FormField label="Nama Lengkap Calon Siswa" id="fullName" required helperText="Sesuai Akta Kelahiran atau Ijazah SMP">
@@ -142,7 +125,7 @@ export function RegisterPage() {
                 <Input
                   id="password"
                   type="password"
-                  placeholder="Min. 6 karakter"
+                  placeholder="Min. 8 karakter (huruf & angka)"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -194,13 +177,11 @@ export function RegisterPage() {
               color: 'var(--color-text-muted)',
             }}
           >
-            Sudah pernah mendaftar?{' '}
+            Sudah punya akun?{' '}
             <Link to="/login" style={{ fontWeight: '700' }}>
               Masuk di sini
             </Link>
           </div>
-        </Card>
-      </div>
-    </div>
+    </AuthModalShell>
   );
 }

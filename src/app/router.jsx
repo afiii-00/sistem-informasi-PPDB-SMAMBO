@@ -13,6 +13,7 @@ import { NotFound } from '../components/layout/NotFound';
 import { LandingPage } from '../features/public-spmb/LandingPage';
 import { InfoPage } from '../features/public-spmb/InfoPage';
 import { LoginPage } from '../features/auth/LoginPage';
+import { AdminLoginPage } from '../features/auth/AdminLoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 
 // Applicant Pages
@@ -40,23 +41,33 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'informasi', element: <InfoPage /> },
-      {
-        path: 'login',
-        element: (
-          <GuestRoute>
-            <LoginPage />
-          </GuestRoute>
-        ),
-      },
-      {
-        path: 'register',
-        element: (
-          <GuestRoute>
-            <RegisterPage />
-          </GuestRoute>
-        ),
-      },
     ],
+  },
+
+  // Focused Auth Modals (no navbar/footer, blurred backdrop)
+  {
+    path: '/login',
+    element: (
+      <GuestRoute>
+        <LoginPage />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: '/register',
+    element: (
+      <GuestRoute>
+        <RegisterPage />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: '/admin/login',
+    element: (
+      <GuestRoute>
+        <AdminLoginPage />
+      </GuestRoute>
+    ),
   },
 
   // Applicant Portal (Protected: role = applicant)
@@ -81,7 +92,7 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     element: (
-      <ProtectedRoute allowedRoles={['admin']}>
+      <ProtectedRoute allowedRoles={['admin']} redirectTo="/admin/login">
         <AdminLayout />
       </ProtectedRoute>
     ),
